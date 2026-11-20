@@ -1,0 +1,50 @@
+{
+  "dataset": "cavanagh",
+  "protocol": "GroupKFold(10)",
+  "n_classes": 2,
+  "n_subjects": 119,
+  "x_shape": [
+    4474,
+    95,
+    2560
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "epochs": 100,
+  "class_weight": true,
+  "train_frac": 0.1,
+  "encoder": "actsnet",
+  "multiscale": "on",
+  "episodic": false,
+  "ac_fix": "pool_norm",
+  "batch_size": 64,
+  "branch": "ac",
+  "head": "proto",
+  "n_results": 30,
+  "elapsed_sec": 4069.1,
+  "metrics": {
+    "balanced_accuracy": {
+      "mean": 0.5150938587888853,
+      "std": 0.08757952505153545
+    },
+    "cohen_kappa": {
+      "mean": 0.03075407452150778,
+      "std": 0.17267710796689517
+    },
+    "weighted_f1": {
+      "mean": 0.5397759729633189,
+      "std": 0.1023085808858229
+    },
+    "accuracy": {
+      "mean": 0.5466607132690214,
+      "std": 0.10165948065622114
+    },
+    "auc": {
+      "mean": 0.5057923079702589,
+      "std": 0.11101958368014905
+    }
+  }
+}

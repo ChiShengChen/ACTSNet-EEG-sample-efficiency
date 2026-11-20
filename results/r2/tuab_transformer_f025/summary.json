@@ -1,0 +1,45 @@
+{
+  "dataset": "tuab",
+  "model": "transformer",
+  "collapse_bands": false,
+  "protocol": "GroupKFold(10)",
+  "n_classes": 2,
+  "n_subjects": 2329,
+  "x_shape": [
+    14965,
+    95,
+    2560
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "epochs": 100,
+  "class_weight": true,
+  "train_frac": 0.25,
+  "n_results": 30,
+  "elapsed_sec": 6454.7,
+  "metrics": {
+    "balanced_accuracy": {
+      "mean": 0.7168527312560866,
+      "std": 0.019525089479875187
+    },
+    "cohen_kappa": {
+      "mean": 0.43357276978660136,
+      "std": 0.03843291147952855
+    },
+    "weighted_f1": {
+      "mean": 0.7169358645336906,
+      "std": 0.0191409547278107
+    },
+    "accuracy": {
+      "mean": 0.7177914529914529,
+      "std": 0.018964584131369238
+    },
+    "auc": {
+      "mean": 0.7909513934875565,
+      "std": 0.023943640842680556
+    }
+  }
+}

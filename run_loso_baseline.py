@@ -79,7 +79,7 @@ def eval_clf(model, loader, device):
 
 def run_fold(X, y, groups, tr, te, n_classes, args, device, seed):
     if getattr(args, "train_frac", 1.0) < 1.0:
-        tr = subsample_train_subjects(tr, groups, args.train_frac, seed)
+        tr = subsample_train_subjects(tr, groups, args.train_frac, seed, y)
     inner_tr, inner_val = inner_split(tr, y, groups, args.inner_val_frac, seed)
     Model = BASELINES[args.model]
     model = Model(n_chans=X.shape[1], n_classes=n_classes, n_times=X.shape[2]).to(device)

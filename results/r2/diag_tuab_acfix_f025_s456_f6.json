@@ -1,0 +1,89 @@
+{
+ "frac": 0.25,
+ "seed": 456,
+ "fold": 6,
+ "reported": {
+  "balanced_accuracy": 0.4693,
+  "auc": 0.2323
+ },
+ "inner_val_at_selection": 0.7785,
+ "A_test_fullsupport": {
+  "balanced_accuracy": 0.4693,
+  "auc": 0.2323
+ },
+ "B_test_innertrain_support": {
+  "balanced_accuracy": 0.749,
+  "auc": 0.8173
+ },
+ "C_innerval_fullsupport": {
+  "balanced_accuracy": 0.4607,
+  "auc": 0.1843
+ },
+ "D_test_other_support_seeds": [
+  {
+   "balanced_accuracy": 0.4693,
+   "auc": 0.2323
+  },
+  {
+   "balanced_accuracy": 0.4693,
+   "auc": 0.2323
+  },
+  {
+   "balanced_accuracy": 0.4693,
+   "auc": 0.2323
+  },
+  {
+   "balanced_accuracy": 0.4693,
+   "auc": 0.2323
+  },
+  {
+   "balanced_accuracy": 0.4693,
+   "auc": 0.2323
+  }
+ ],
+ "F_attention_fullsupport": {
+  "0": {
+   "n": 1760,
+   "max_weight": 0.0035,
+   "effective_n": 1337.7,
+   "emb_norm_mean": 13.707,
+   "emb_norm_max": 16.2
+  },
+  "1": {
+   "n": 1640,
+   "max_weight": 0.3408,
+   "effective_n": 8.5,
+   "emb_norm_mean": 15.45,
+   "emb_norm_max": 18.58
+  }
+ },
+ "F_attention_innertrain_support": {
+  "0": {
+   "n": 1440,
+   "max_weight": 0.0017,
+   "effective_n": 1222.0,
+   "emb_norm_mean": 13.662,
+   "emb_norm_max": 16.2
+  },
+  "1": {
+   "n": 1285,
+   "max_weight": 0.0125,
+   "effective_n": 840.5,
+   "emb_norm_mean": 15.538,
+   "emb_norm_max": 18.58
+  }
+ },
+ "proto_shift_A_vs_B": [
+  0.35,
+  4.83
+ ],
+ "proto_gap": {
+  "A": 2.218,
+  "B": 3.413,
+  "class_means": 4.143
+ },
+ "E_test_mean_prototypes": {
+  "balanced_accuracy": 0.7474,
+  "auc": 0.814
+ }
+}

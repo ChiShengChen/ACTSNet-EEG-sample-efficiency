@@ -1,0 +1,47 @@
+{
+  "dataset": "seed_iv",
+  "model": "bigcnn",
+  "collapse_bands": false,
+  "protocol": "LOSO (15 folds)",
+  "n_classes": 4,
+  "n_subjects": 15,
+  "x_shape": [
+    8640,
+    95,
+    1024
+  ],
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1011
+  ],
+  "epochs": 100,
+  "class_weight": false,
+  "train_frac": 0.1,
+  "n_results": 75,
+  "elapsed_sec": 1151.7,
+  "metrics": {
+    "balanced_accuracy": {
+      "mean": 0.2749305555555555,
+      "std": 0.03165712169337991
+    },
+    "cohen_kappa": {
+      "mean": 0.03324074074074074,
+      "std": 0.04220949559117322
+    },
+    "weighted_f1": {
+      "mean": 0.21026747178518493,
+      "std": 0.05258629309439443
+    },
+    "accuracy": {
+      "mean": 0.27493055555555557,
+      "std": 0.03165712169337991
+    },
+    "auc": {
+      "mean": 0.550181568287037,
+      "std": 0.044943262198351985
+    }
+  }
+}

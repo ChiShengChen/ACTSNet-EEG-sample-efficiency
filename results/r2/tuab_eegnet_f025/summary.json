@@ -1,0 +1,45 @@
+{
+  "dataset": "tuab",
+  "model": "eegnet",
+  "collapse_bands": false,
+  "protocol": "GroupKFold(10)",
+  "n_classes": 2,
+  "n_subjects": 2329,
+  "x_shape": [
+    14965,
+    95,
+    2560
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "epochs": 100,
+  "class_weight": true,
+  "train_frac": 0.25,
+  "n_results": 30,
+  "elapsed_sec": 32077.0,
+  "metrics": {
+    "balanced_accuracy": {
+      "mean": 0.7416078550410318,
+      "std": 0.01491466481257722
+    },
+    "cohen_kappa": {
+      "mean": 0.4830470123709571,
+      "std": 0.028205671312918366
+    },
+    "weighted_f1": {
+      "mean": 0.7418622113816953,
+      "std": 0.013679240987966237
+    },
+    "accuracy": {
+      "mean": 0.7424865849126719,
+      "std": 0.013145933309123907
+    },
+    "auc": {
+      "mean": 0.8219210903530672,
+      "std": 0.014262356358669343
+    }
+  }
+}

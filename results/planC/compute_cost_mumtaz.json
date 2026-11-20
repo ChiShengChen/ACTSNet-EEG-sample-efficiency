@@ -1,0 +1,61 @@
+{
+  "cache": "prep_cache/mumtaz",
+  "N": 1158,
+  "C": 95,
+  "T": 2560,
+  "batch_size": 64,
+  "support_size": 1158,
+  "device": "NVIDIA GeForce RTX 3090",
+  "rows": [
+    {
+      "model": "actsnet",
+      "params": 539392,
+      "ms_per_train_step": 208.36,
+      "train_peak_mem_mb": 5166.8,
+      "encoder_latency_ms": 0.785,
+      "support_encode_ms": 345.4,
+      "full_inference_ms": 2.105,
+      "peak_mem_mb": 5166.8
+    },
+    {
+      "model": "eegnet",
+      "params": 5186,
+      "ms_per_train_step": 139.73,
+      "train_peak_mem_mb": 2590.4,
+      "encoder_latency_ms": 0.353,
+      "support_encode_ms": 0.0,
+      "full_inference_ms": 0.353,
+      "peak_mem_mb": 2590.4
+    },
+    {
+      "model": "shallowconv",
+      "params": 166282,
+      "ms_per_train_step": 102.79,
+      "train_peak_mem_mb": 5922.7,
+      "encoder_latency_ms": 0.627,
+      "support_encode_ms": 0.0,
+      "full_inference_ms": 0.627,
+      "peak_mem_mb": 5922.7
+    },
+    {
+      "model": "bigcnn",
+      "params": 542498,
+      "ms_per_train_step": 97.2,
+      "train_peak_mem_mb": 1535.8,
+      "encoder_latency_ms": 0.333,
+      "support_encode_ms": 0.0,
+      "full_inference_ms": 0.333,
+      "peak_mem_mb": 1535.8
+    },
+    {
+      "model": "transformer",
+      "params": 349954,
+      "ms_per_train_step": 115.63,
+      "train_peak_mem_mb": 1235.3,
+      "encoder_latency_ms": 1.329,
+      "support_encode_ms": 0.0,
+      "full_inference_ms": 1.329,
+      "peak_mem_mb": 1235.3
+    }
+  ]
+}

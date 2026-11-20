@@ -101,15 +101,54 @@ class ACTSNetNoMultiScale(ACTSNet):
         return self.final_fc(branch_out)
 
 
-def build_model(config, encoder="actsnet", multiscale="on"):
+class _ACEncoderFixed(nn.Module):
+    """Corrected Attentional Convolution branch (round 2: Reviewer V #1, editor #9).
+
+    In the released ACEncoder the last three steps are InstanceNorm1d (no affine
+    parameters) over time -> dropout -> mean over time. Instance normalisation makes
+    every feature zero-mean along time, so the temporal average that follows is 0 for
+    any input: the branch contributes nothing. Making the normalisation affine does
+    not repair this -- the average is then the learned bias, still input-independent.
+    The order of the two operations has to change, or the normalisation has to go:
+
+      pool_norm : sigmoid(FC) -> mean over time -> LayerNorm across features -> dropout
+      no_norm   : sigmoid(FC) -> dropout -> mean over time
+
+    Everything upstream (three Conv-InstanceNorm-PReLU blocks, softmax attention,
+    FC + sigmoid) is the released module, reused unchanged with the same initialisation.
+    """
+
+    def __init__(self, released, mode):
+        super().__init__()
+        self.blocks, self.ac, self.fc = released.blocks, released.ac, released.fc
+        self.sigmoid, self.dropout = released.sigmoid, released.dropout
+        self.mode = mode
+        if mode == "pool_norm":
+            self.norm = nn.LayerNorm(released.fc.out_features)
+
+    def forward(self, x):
+        x = self.ac(self.blocks(x)).permute(0, 2, 1)       # (B, T, F)
+        x = self.sigmoid(self.fc(x))                       # (B, T, D)
+        if self.mode == "pool_norm":
+            return self.dropout(self.norm(x.mean(dim=1)))
+        return self.dropout(x).mean(dim=1)
+
+
+def build_model(config, encoder="actsnet", multiscale="on", ac_fix="none"):
     """Single place that maps the ablation flags to a model.
 
     encoder=actsnet, multiscale=on   -> ACTSNet (full model)
     encoder=actsnet, multiscale=off  -> multi-scale branch ablation (editor #8)
     encoder=bigcnn                   -> capacity-matched crossover (Reviewer AN #2)
+    ac_fix=pool_norm|no_norm         -> corrected AC branch (round 2)
     """
     if encoder == "bigcnn":
         if multiscale == "off":
             raise ValueError("--multiscale off 對 bigcnn encoder 無意義(它沒有該分支)")
         return BigCNNProto(config)
-    return ACTSNet(config) if multiscale == "on" else ACTSNetNoMultiScale(config)
+    model = ACTSNet(config) if multiscale == "on" else ACTSNetNoMultiScale(config)
+    if ac_fix != "none":
+        if getattr(model, "branch", "ac") != "ac":
+            raise ValueError("--ac_fix 只適用於 AC 分支")
+        model.ac_encoder = _ACEncoderFixed(model.ac_encoder, ac_fix)
+    return model

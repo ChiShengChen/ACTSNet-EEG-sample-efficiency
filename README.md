@@ -32,6 +32,7 @@ manuscript**, together with the per-fold results those numbers were computed fro
 The analyses that only re-read the stored per-fold results need nothing but Python:
 
 ```bash
+python r2_stats.py                   # second revision: the 32-comparison family (exact Wilcoxon, Holm, bootstrap CIs)
 python stats_paper1.py               # all significance tests, Holm-corrected
 python stats_paper1.py --unit seedfold   # the originally submitted (inflated-n) analysis
 python analyze_h1.py mumtaz          # learning curve + AULC, with the arithmetic shown
@@ -133,6 +134,33 @@ average over the same time axis), produces an identically zero output at inferen
 `revision_tables.py` and the paper's Methods. All ACTSNet results therefore reflect the
 multi-scale branch and the prototypical head. The architecture file in `ACTSNetv1` is
 unchanged so that the published model can be reproduced exactly.
+
+## Second revision runs (November 2026)
+
+The learning curves were re-run with a redrawn training-subject subsample, and three
+analyses were added. Everything is in `results/r2/`; full-data runs whose protocol did not
+change stay where they were (the map from corpus, model and fraction to a directory is
+`r2_stats.loc`).
+
+| Directory | Content |
+|---|---|
+| `results/r2/<corpus>_<model>_f010\|f025\|f050` | learning-curve points with the training subjects drawn independently in every fold and stratified by class (Mumtaz 10 seeds, SEED-IV 5, Cavanagh and TUAB 3) |
+| `results/r2/*_acfix_*`, `*_acfix_nonorm_*` | ACTSNet-c: ACTSNet with a corrected AC branch (`run_loso.py --ac_fix pool_norm`; `no_norm` is the sensitivity variant) |
+| `results/r2/*_bigcnnproto_episodic` | BigCNN with the prototypical head, disjoint support and query sets |
+| `results/r2/mumtaz_ica_*` | Mumtaz after ICA removal of ocular components (`pipeline/build_mumtaz.py --ica`) |
+| `results/r2/mumtaz_v1_preds_bs32` | batch-32 predictions used for the subject-level analysis |
+| `results/r2/h5_*` | test-time robustness, three seeds |
+| `results/r2/family.json` | the prespecified family of 32 comparisons, written by `r2_stats.py` |
+
+`r2_stats.py` computes every test in the manuscript: two-sided exact paired Wilcoxon tests on
+fold-level values (seeds averaged within fold), Holm–Bonferroni over the family, and
+fold-level bootstrap confidence intervals. `revision/r2_numbers.py` holds the functions that
+format each reported value from these files. `diag_acfix_tuab.py` reproduces the unstable
+ACTSNet-c runs on TUAB at 25% and 50% (`results/r2/diag_tuab_acfix_f025_s456_f6.json`).
+`scripts/run_r2.sh` lists the exact commands.
+
+The corrected AC branch is defined in `crossover.py` (`_ACEncoderFixed`), so the
+architecture file in `ACTSNetv1` is still unchanged.
 
 ## Corrections
 

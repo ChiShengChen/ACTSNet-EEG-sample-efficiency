@@ -21,7 +21,44 @@ from eeg_prep import run_pipeline
 MUMTAZ_ROOT = os.environ.get("MUMTAZ_ROOT", "")
 
 
-def iter_mumtaz(root=MUMTAZ_ROOT, modality="EC", crop_sec=None, max_recordings=None):
+def remove_ocular_ica(raw, log):
+    """Round 2 (Reviewer V #9): ocular-artifact correction by ICA, per recording.
+
+    Extended-Infomax ICA is fitted on a 1-45 Hz copy of the recording (all EEG
+    channels, fixed seed). Components whose time course correlates with the
+    frontopolar channels Fp1/Fp2 -- used as EOG surrogates because the corpus has no
+    EOG channel -- are flagged by MNE's find_bads_eog (z-score threshold 3.0) and
+    removed from the unfiltered recording; at most 3 components are removed. The rest
+    of the pipeline is unchanged, so the cache differs from prep_cache/mumtaz only by
+    this step.
+    """
+    from mne.preprocessing import ICA
+    eeg = [c for c in raw.ch_names if c.upper().startswith("EEG") and "A2-A1" not in c.upper()
+           and "23A-23R" not in c.upper() and "24A-24R" not in c.upper()]
+    fp = [c for c in eeg if "FP1" in c.upper() or "FP2" in c.upper()]
+    if len(eeg) < 10 or not fp:
+        log.append((0, len(eeg))); return raw
+    fit = raw.copy().pick(eeg).filter(1.0, 45.0, verbose="ERROR")
+    ica = ICA(n_components=len(eeg) - 1, method="infomax", fit_params=dict(extended=True),
+              random_state=97, max_iter=500)
+    ica.fit(fit, verbose="ERROR")
+    bad = set()
+    scores_abs = None
+    for ch in fp:
+        idx, sc = ica.find_bads_eog(fit, ch_name=ch, threshold=3.0, verbose="ERROR")
+        bad.update(int(i) for i in idx)
+        import numpy as _np
+        scores_abs = _np.abs(sc) if scores_abs is None else _np.maximum(scores_abs, _np.abs(sc))
+    bad = sorted(bad, key=lambda i: -scores_abs[i])[:3]
+    ica.exclude = bad
+    out = raw.copy()
+    ica.apply(out, verbose="ERROR")
+    log.append((len(bad), len(eeg)))
+    return out
+
+
+def iter_mumtaz(root=MUMTAZ_ROOT, modality="EC", crop_sec=None, max_recordings=None,
+                ica=False, ica_log=None):
     files = sorted(glob.glob(os.path.join(root, "**", f"* {modality}.edf"), recursive=True))
     if max_recordings is not None:
         files = files[:max_recordings]
@@ -41,6 +78,9 @@ def iter_mumtaz(root=MUMTAZ_ROOT, modality="EC", crop_sec=None, max_recordings=N
             print(f"  skip (read error) {base}: {e}"); continue
         if crop_sec is not None and raw.n_times / raw.info["sfreq"] > crop_sec:
             raw.crop(tmax=crop_sec)
+        if ica:
+            raw = remove_ocular_ica(raw, ica_log)
+            print(f"  ICA {base}: removed {ica_log[-1][0]} of {ica_log[-1][1]-1} components", flush=True)
         yield {
             "eeg": raw.get_data(), "src_fs": raw.info["sfreq"], "ch_names": raw.ch_names,
             "label": label, "subject": subject,
@@ -61,15 +101,25 @@ def main():
     ap.add_argument("--max_total_windows", type=int, default=20000)
     ap.add_argument("--crop_sec", type=float, default=None)
     ap.add_argument("--max_recordings", type=int, default=None)
+    ap.add_argument("--ica", action="store_true",
+                    help="remove ocular ICA components per recording before the pipeline")
     args = ap.parse_args()
 
+    ica_log = []
     records = iter_mumtaz(modality=args.modality, crop_sec=args.crop_sec,
-                          max_recordings=args.max_recordings)
+                          max_recordings=args.max_recordings, ica=args.ica, ica_log=ica_log)
     run_pipeline(records, montage=args.montage, dst_fs=args.dst_fs,
                  win_sec=args.win_sec, stride_sec=args.stride_sec,
                  windows_per_recording=args.windows_per_recording,
                  max_total_windows=args.max_total_windows,
                  out_dir=args.out_dir, dataset_name="mumtaz")
+    if args.ica:
+        import json
+        n = [a for a, _ in ica_log]
+        json.dump({"removed_per_recording": n, "recordings": len(n),
+                   "mean_removed": sum(n) / max(1, len(n)),
+                   "recordings_with_none": sum(1 for a in n if a == 0)},
+                  open(os.path.join(args.out_dir, "ica_log.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

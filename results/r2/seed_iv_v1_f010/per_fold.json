@@ -1,0 +1,1127 @@
+[
+  {
+    "balanced_accuracy": 0.30208333333333326,
+    "cohen_kappa": 0.06944444444444442,
+    "weighted_f1": 0.2238572459436711,
+    "accuracy": 0.3020833333333333,
+    "auc": 0.6111412519290124,
+    "inner_val_balacc": 0.5570808895405669,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 0,
+    "n_test": 576,
+    "test_subjects": [
+      "1"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.21006944444444445,
+    "cohen_kappa": -0.0532407407407407,
+    "weighted_f1": 0.21815325766132107,
+    "accuracy": 0.21006944444444445,
+    "auc": 0.4941948784722222,
+    "inner_val_balacc": 0.7686751588465298,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 1,
+    "n_test": 576,
+    "test_subjects": [
+      "10"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2621527777777778,
+    "cohen_kappa": 0.01620370370370372,
+    "weighted_f1": 0.22624303631117332,
+    "accuracy": 0.2621527777777778,
+    "auc": 0.5200717753343622,
+    "inner_val_balacc": 0.4805504643206256,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 2,
+    "n_test": 576,
+    "test_subjects": [
+      "11"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.265625,
+    "cohen_kappa": 0.02083333333333337,
+    "weighted_f1": 0.26051581948170255,
+    "accuracy": 0.265625,
+    "auc": 0.49547887731481477,
+    "inner_val_balacc": 0.7830690982404692,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 3,
+    "n_test": 576,
+    "test_subjects": [
+      "12"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2690972222222222,
+    "cohen_kappa": 0.02546296296296291,
+    "weighted_f1": 0.221686203466894,
+    "accuracy": 0.2690972222222222,
+    "auc": 0.5397858796296297,
+    "inner_val_balacc": 0.5194052419354839,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 4,
+    "n_test": 576,
+    "test_subjects": [
+      "13"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.33333333333333337,
+    "cohen_kappa": 0.11111111111111116,
+    "weighted_f1": 0.31835966613945454,
+    "accuracy": 0.3333333333333333,
+    "auc": 0.5792944637345678,
+    "inner_val_balacc": 0.6602349095796676,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 5,
+    "n_test": 576,
+    "test_subjects": [
+      "14"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2378472222222222,
+    "cohen_kappa": -0.01620370370370372,
+    "weighted_f1": 0.182246898781354,
+    "accuracy": 0.2378472222222222,
+    "auc": 0.48841788837448563,
+    "inner_val_balacc": 0.530516862170088,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 6,
+    "n_test": 576,
+    "test_subjects": [
+      "15"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2725694444444444,
+    "cohen_kappa": 0.03009259259259256,
+    "weighted_f1": 0.19659963842550743,
+    "accuracy": 0.2725694444444444,
+    "auc": 0.5190309124228395,
+    "inner_val_balacc": 0.7689271749755621,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 7,
+    "n_test": 576,
+    "test_subjects": [
+      "2"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2777777777777778,
+    "cohen_kappa": 0.03703703703703709,
+    "weighted_f1": 0.18187134130204122,
+    "accuracy": 0.2777777777777778,
+    "auc": 0.5527765721450617,
+    "inner_val_balacc": 0.6407899560117303,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 8,
+    "n_test": 576,
+    "test_subjects": [
+      "3"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2621527777777778,
+    "cohen_kappa": 0.01620370370370372,
+    "weighted_f1": 0.23519509742608738,
+    "accuracy": 0.2621527777777778,
+    "auc": 0.5595401716820988,
+    "inner_val_balacc": 0.594121151026393,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 9,
+    "n_test": 576,
+    "test_subjects": [
+      "4"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.26909722222222227,
+    "cohen_kappa": 0.02546296296296291,
+    "weighted_f1": 0.18111982704680626,
+    "accuracy": 0.2690972222222222,
+    "auc": 0.5729829764660495,
+    "inner_val_balacc": 0.6256857893450636,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 10,
+    "n_test": 576,
+    "test_subjects": [
+      "5"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2690972222222222,
+    "cohen_kappa": 0.02546296296296291,
+    "weighted_f1": 0.20524280233436706,
+    "accuracy": 0.2690972222222222,
+    "auc": 0.5538636509773663,
+    "inner_val_balacc": 0.5388501955034213,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 11,
+    "n_test": 576,
+    "test_subjects": [
+      "6"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2604166666666667,
+    "cohen_kappa": 0.01388888888888884,
+    "weighted_f1": 0.1558921745147098,
+    "accuracy": 0.2604166666666667,
+    "auc": 0.5469513567386831,
+    "inner_val_balacc": 0.4957340542521994,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 12,
+    "n_test": 576,
+    "test_subjects": [
+      "7"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3368055555555556,
+    "cohen_kappa": 0.1157407407407407,
+    "weighted_f1": 0.3256249936472343,
+    "accuracy": 0.3368055555555556,
+    "auc": 0.5925765174897119,
+    "inner_val_balacc": 0.4755773460410557,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 13,
+    "n_test": 576,
+    "test_subjects": [
+      "8"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2621527777777778,
+    "cohen_kappa": 0.01620370370370372,
+    "weighted_f1": 0.24486628472333402,
+    "accuracy": 0.2621527777777778,
+    "auc": 0.5168065200617284,
+    "inner_val_balacc": 0.6174486803519061,
+    "peak_vram_gb": 1.61,
+    "seed": 42,
+    "fold": 14,
+    "n_test": 576,
+    "test_subjects": [
+      "9"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.24479166666666669,
+    "cohen_kappa": -0.00694444444444442,
+    "weighted_f1": 0.17226454222321072,
+    "accuracy": 0.24479166666666666,
+    "auc": 0.5346418467078189,
+    "inner_val_balacc": 0.8253654025712849,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 0,
+    "n_test": 576,
+    "test_subjects": [
+      "1"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2743055555555555,
+    "cohen_kappa": 0.03240740740740744,
+    "weighted_f1": 0.2507088168658849,
+    "accuracy": 0.2743055555555556,
+    "auc": 0.5517437467849794,
+    "inner_val_balacc": 0.5495074098015275,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 1,
+    "n_test": 576,
+    "test_subjects": [
+      "10"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2743055555555555,
+    "cohen_kappa": 0.03240740740740744,
+    "weighted_f1": 0.2575934171549843,
+    "accuracy": 0.2743055555555556,
+    "auc": 0.5521677276234568,
+    "inner_val_balacc": 0.6714818405994877,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 2,
+    "n_test": 576,
+    "test_subjects": [
+      "11"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.25,
+    "cohen_kappa": 0.0,
+    "weighted_f1": 0.10013908205841446,
+    "accuracy": 0.25,
+    "auc": 0.512082449202675,
+    "inner_val_balacc": 0.5880976322152793,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 3,
+    "n_test": 576,
+    "test_subjects": [
+      "12"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2795138888888889,
+    "cohen_kappa": 0.03935185185185186,
+    "weighted_f1": 0.2664906859471403,
+    "accuracy": 0.2795138888888889,
+    "auc": 0.5395166216563787,
+    "inner_val_balacc": 0.6148279824750413,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 4,
+    "n_test": 576,
+    "test_subjects": [
+      "13"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3107638888888889,
+    "cohen_kappa": 0.08101851851851849,
+    "weighted_f1": 0.2793522388269729,
+    "accuracy": 0.3107638888888889,
+    "auc": 0.5894418724279835,
+    "inner_val_balacc": 0.5888802102037396,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 5,
+    "n_test": 576,
+    "test_subjects": [
+      "14"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2586805555555556,
+    "cohen_kappa": 0.01157407407407407,
+    "weighted_f1": 0.21587827182858316,
+    "accuracy": 0.2586805555555556,
+    "auc": 0.5134347672325102,
+    "inner_val_balacc": 0.6040230194641959,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 6,
+    "n_test": 576,
+    "test_subjects": [
+      "15"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.28125,
+    "cohen_kappa": 0.04166666666666663,
+    "weighted_f1": 0.2651637284664335,
+    "accuracy": 0.28125,
+    "auc": 0.5375634966563787,
+    "inner_val_balacc": 0.5809212573918456,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 7,
+    "n_test": 576,
+    "test_subjects": [
+      "2"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3003472222222222,
+    "cohen_kappa": 0.06712962962962965,
+    "weighted_f1": 0.21578581604642275,
+    "accuracy": 0.3003472222222222,
+    "auc": 0.5797284915123456,
+    "inner_val_balacc": 0.737140582728818,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 8,
+    "n_test": 576,
+    "test_subjects": [
+      "3"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3524305555555556,
+    "cohen_kappa": 0.13657407407407407,
+    "weighted_f1": 0.31824538361723465,
+    "accuracy": 0.3524305555555556,
+    "auc": 0.60546875,
+    "inner_val_balacc": 0.6155147956618545,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 9,
+    "n_test": 576,
+    "test_subjects": [
+      "4"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2465277777777778,
+    "cohen_kappa": -0.004629629629629539,
+    "weighted_f1": 0.18227956230111778,
+    "accuracy": 0.2465277777777778,
+    "auc": 0.5098560474537037,
+    "inner_val_balacc": 0.6914473054178936,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 10,
+    "n_test": 576,
+    "test_subjects": [
+      "5"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2951388888888889,
+    "cohen_kappa": 0.06018518518518523,
+    "weighted_f1": 0.24410737515721814,
+    "accuracy": 0.2951388888888889,
+    "auc": 0.5754324202674898,
+    "inner_val_balacc": 0.6218801623213388,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 11,
+    "n_test": 576,
+    "test_subjects": [
+      "6"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3611111111111111,
+    "cohen_kappa": 0.14814814814814814,
+    "weighted_f1": 0.3296424825223385,
+    "accuracy": 0.3611111111111111,
+    "auc": 0.6567001028806585,
+    "inner_val_balacc": 0.535462903109962,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 12,
+    "n_test": 576,
+    "test_subjects": [
+      "7"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.22916666666666669,
+    "cohen_kappa": -0.02777777777777768,
+    "weighted_f1": 0.16867333574228613,
+    "accuracy": 0.22916666666666666,
+    "auc": 0.5213798868312758,
+    "inner_val_balacc": 0.5933646963058727,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 13,
+    "n_test": 576,
+    "test_subjects": [
+      "8"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3420138888888889,
+    "cohen_kappa": 0.12268518518518523,
+    "weighted_f1": 0.2767377851624131,
+    "accuracy": 0.3420138888888889,
+    "auc": 0.6032785172325102,
+    "inner_val_balacc": 0.5401419114654409,
+    "peak_vram_gb": 1.61,
+    "seed": 123,
+    "fold": 14,
+    "n_test": 576,
+    "test_subjects": [
+      "9"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2847222222222222,
+    "cohen_kappa": 0.04629629629629628,
+    "weighted_f1": 0.1902197652455077,
+    "accuracy": 0.2847222222222222,
+    "auc": 0.5615395126028807,
+    "inner_val_balacc": 0.6124268734808224,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 0,
+    "n_test": 576,
+    "test_subjects": [
+      "1"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2795138888888889,
+    "cohen_kappa": 0.03935185185185186,
+    "weighted_f1": 0.2210862118981619,
+    "accuracy": 0.2795138888888889,
+    "auc": 0.5678489904835391,
+    "inner_val_balacc": 0.5611397290346122,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 1,
+    "n_test": 576,
+    "test_subjects": [
+      "10"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3211805555555555,
+    "cohen_kappa": 0.09490740740740744,
+    "weighted_f1": 0.29161169245386004,
+    "accuracy": 0.3211805555555556,
+    "auc": 0.5424101401748971,
+    "inner_val_balacc": 0.5052704062715186,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 2,
+    "n_test": 576,
+    "test_subjects": [
+      "11"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2934027777777778,
+    "cohen_kappa": 0.05787037037037035,
+    "weighted_f1": 0.25574870673880573,
+    "accuracy": 0.2934027777777778,
+    "auc": 0.5441703639403292,
+    "inner_val_balacc": 0.5173381211340055,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 3,
+    "n_test": 576,
+    "test_subjects": [
+      "12"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2777777777777778,
+    "cohen_kappa": 0.03703703703703709,
+    "weighted_f1": 0.23418617364358812,
+    "accuracy": 0.2777777777777778,
+    "auc": 0.5825778034979424,
+    "inner_val_balacc": 0.522351775341208,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 4,
+    "n_test": 576,
+    "test_subjects": [
+      "13"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2743055555555556,
+    "cohen_kappa": 0.03240740740740744,
+    "weighted_f1": 0.2216771732132943,
+    "accuracy": 0.2743055555555556,
+    "auc": 0.5370008680555556,
+    "inner_val_balacc": 0.5317162367357029,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 5,
+    "n_test": 576,
+    "test_subjects": [
+      "14"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.18923611111111113,
+    "cohen_kappa": -0.0810185185185186,
+    "weighted_f1": 0.15597783961768197,
+    "accuracy": 0.1892361111111111,
+    "auc": 0.46078679591049376,
+    "inner_val_balacc": 0.6224251225641659,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 6,
+    "n_test": 576,
+    "test_subjects": [
+      "15"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.28125,
+    "cohen_kappa": 0.04166666666666663,
+    "weighted_f1": 0.2593268863480069,
+    "accuracy": 0.28125,
+    "auc": 0.5366110468106996,
+    "inner_val_balacc": 0.5939311610195926,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 7,
+    "n_test": 576,
+    "test_subjects": [
+      "2"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3194444444444444,
+    "cohen_kappa": 0.09259259259259256,
+    "weighted_f1": 0.2724503415296254,
+    "accuracy": 0.3194444444444444,
+    "auc": 0.5692555619855967,
+    "inner_val_balacc": 0.6803944417959991,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 8,
+    "n_test": 576,
+    "test_subjects": [
+      "3"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.29166666666666663,
+    "cohen_kappa": 0.05555555555555558,
+    "weighted_f1": 0.26774000266428055,
+    "accuracy": 0.2916666666666667,
+    "auc": 0.5460571791409465,
+    "inner_val_balacc": 0.8179833854194254,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 9,
+    "n_test": 576,
+    "test_subjects": [
+      "4"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2552083333333333,
+    "cohen_kappa": 0.00694444444444442,
+    "weighted_f1": 0.1941472097520311,
+    "accuracy": 0.2552083333333333,
+    "auc": 0.5494711291152263,
+    "inner_val_balacc": 0.49065760898352667,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 10,
+    "n_test": 576,
+    "test_subjects": [
+      "5"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2777777777777778,
+    "cohen_kappa": 0.03703703703703709,
+    "weighted_f1": 0.1549380326858822,
+    "accuracy": 0.2777777777777778,
+    "auc": 0.6216382941100823,
+    "inner_val_balacc": 0.5974878024377468,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 11,
+    "n_test": 576,
+    "test_subjects": [
+      "6"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3420138888888889,
+    "cohen_kappa": 0.12268518518518523,
+    "weighted_f1": 0.28806156328448584,
+    "accuracy": 0.3420138888888889,
+    "auc": 0.6290388695987654,
+    "inner_val_balacc": 0.6816943870614617,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 12,
+    "n_test": 576,
+    "test_subjects": [
+      "7"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3038194444444445,
+    "cohen_kappa": 0.0717592592592593,
+    "weighted_f1": 0.26916041094816223,
+    "accuracy": 0.3038194444444444,
+    "auc": 0.5662997524434157,
+    "inner_val_balacc": 0.5203157829687307,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 13,
+    "n_test": 576,
+    "test_subjects": [
+      "8"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.31423611111111116,
+    "cohen_kappa": 0.08564814814814814,
+    "weighted_f1": 0.2794963112536223,
+    "accuracy": 0.3142361111111111,
+    "auc": 0.5655844103652263,
+    "inner_val_balacc": 0.5442518436122441,
+    "peak_vram_gb": 1.61,
+    "seed": 456,
+    "fold": 14,
+    "n_test": 576,
+    "test_subjects": [
+      "9"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3402777777777778,
+    "cohen_kappa": 0.12037037037037035,
+    "weighted_f1": 0.31515468834893795,
+    "accuracy": 0.3402777777777778,
+    "auc": 0.5945838959619342,
+    "inner_val_balacc": 0.5652354691876751,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 0,
+    "n_test": 576,
+    "test_subjects": [
+      "1"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2951388888888889,
+    "cohen_kappa": 0.06018518518518523,
+    "weighted_f1": 0.24223845928599128,
+    "accuracy": 0.2951388888888889,
+    "auc": 0.5671014981995885,
+    "inner_val_balacc": 0.5548406862745098,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 1,
+    "n_test": 576,
+    "test_subjects": [
+      "10"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2604166666666667,
+    "cohen_kappa": 0.01388888888888884,
+    "weighted_f1": 0.17867917944252704,
+    "accuracy": 0.2604166666666667,
+    "auc": 0.5180161715534979,
+    "inner_val_balacc": 0.5974045868347339,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 2,
+    "n_test": 576,
+    "test_subjects": [
+      "11"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2829861111111111,
+    "cohen_kappa": 0.04398148148148151,
+    "weighted_f1": 0.23202156334231805,
+    "accuracy": 0.2829861111111111,
+    "auc": 0.5564276298868313,
+    "inner_val_balacc": 0.6036414565826331,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 3,
+    "n_test": 576,
+    "test_subjects": [
+      "12"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.28125,
+    "cohen_kappa": 0.04166666666666663,
+    "weighted_f1": 0.2591923779117082,
+    "accuracy": 0.28125,
+    "auc": 0.5346137152777777,
+    "inner_val_balacc": 0.5488883053221288,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 4,
+    "n_test": 576,
+    "test_subjects": [
+      "13"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3194444444444445,
+    "cohen_kappa": 0.09259259259259256,
+    "weighted_f1": 0.25612715936267644,
+    "accuracy": 0.3194444444444444,
+    "auc": 0.6003367734053499,
+    "inner_val_balacc": 0.5786283263305323,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 5,
+    "n_test": 576,
+    "test_subjects": [
+      "14"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2829861111111111,
+    "cohen_kappa": 0.04398148148148151,
+    "weighted_f1": 0.24487166702190669,
+    "accuracy": 0.2829861111111111,
+    "auc": 0.5077120306069958,
+    "inner_val_balacc": 0.6477372198879552,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 6,
+    "n_test": 576,
+    "test_subjects": [
+      "15"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2482638888888889,
+    "cohen_kappa": -0.0023148148148148806,
+    "weighted_f1": 0.10014005602240897,
+    "accuracy": 0.2482638888888889,
+    "auc": 0.5729689107510288,
+    "inner_val_balacc": 0.5123862044817927,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 7,
+    "n_test": 576,
+    "test_subjects": [
+      "2"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2864583333333333,
+    "cohen_kappa": 0.04861111111111116,
+    "weighted_f1": 0.2420516859320912,
+    "accuracy": 0.2864583333333333,
+    "auc": 0.5424463091563786,
+    "inner_val_balacc": 0.5722163865546218,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 8,
+    "n_test": 576,
+    "test_subjects": [
+      "3"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3194444444444444,
+    "cohen_kappa": 0.09259259259259256,
+    "weighted_f1": 0.29590698325409615,
+    "accuracy": 0.3194444444444444,
+    "auc": 0.5716708461934157,
+    "inner_val_balacc": 0.8295912114845938,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 9,
+    "n_test": 576,
+    "test_subjects": [
+      "4"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3229166666666667,
+    "cohen_kappa": 0.09722222222222221,
+    "weighted_f1": 0.28523640122440813,
+    "accuracy": 0.3229166666666667,
+    "auc": 0.5778376575360082,
+    "inner_val_balacc": 0.7132134103641457,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 10,
+    "n_test": 576,
+    "test_subjects": [
+      "5"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3090277777777778,
+    "cohen_kappa": 0.07870370370370372,
+    "weighted_f1": 0.2872031299150677,
+    "accuracy": 0.3090277777777778,
+    "auc": 0.5547799318415638,
+    "inner_val_balacc": 0.4555540966386554,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 11,
+    "n_test": 576,
+    "test_subjects": [
+      "6"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3194444444444445,
+    "cohen_kappa": 0.09259259259259256,
+    "weighted_f1": 0.2819330890812648,
+    "accuracy": 0.3194444444444444,
+    "auc": 0.6103857220936213,
+    "inner_val_balacc": 0.6471682422969187,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 12,
+    "n_test": 576,
+    "test_subjects": [
+      "7"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.26562500000000006,
+    "cohen_kappa": 0.02083333333333337,
+    "weighted_f1": 0.18649487104123805,
+    "accuracy": 0.265625,
+    "auc": 0.5422654642489712,
+    "inner_val_balacc": 0.5841211484593838,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 13,
+    "n_test": 576,
+    "test_subjects": [
+      "8"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.25520833333333337,
+    "cohen_kappa": 0.00694444444444442,
+    "weighted_f1": 0.23775064376644683,
+    "accuracy": 0.2552083333333333,
+    "auc": 0.5439292373971194,
+    "inner_val_balacc": 0.8291316526610644,
+    "peak_vram_gb": 1.61,
+    "seed": 789,
+    "fold": 14,
+    "n_test": 576,
+    "test_subjects": [
+      "9"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.27777777777777773,
+    "cohen_kappa": 0.03703703703703709,
+    "weighted_f1": 0.1881850762758653,
+    "accuracy": 0.2777777777777778,
+    "auc": 0.5727579250257201,
+    "inner_val_balacc": 0.6589729328883945,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 0,
+    "n_test": 576,
+    "test_subjects": [
+      "1"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2690972222222222,
+    "cohen_kappa": 0.02546296296296291,
+    "weighted_f1": 0.2658388177233777,
+    "accuracy": 0.2690972222222222,
+    "auc": 0.5214401684670782,
+    "inner_val_balacc": 0.5119282367613847,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 1,
+    "n_test": 576,
+    "test_subjects": [
+      "10"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2795138888888889,
+    "cohen_kappa": 0.03935185185185186,
+    "weighted_f1": 0.2047342715569419,
+    "accuracy": 0.2795138888888889,
+    "auc": 0.5473210841049383,
+    "inner_val_balacc": 0.48780210334715335,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 2,
+    "n_test": 576,
+    "test_subjects": [
+      "11"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2534722222222222,
+    "cohen_kappa": 0.00462962962962965,
+    "weighted_f1": 0.1966756080246198,
+    "accuracy": 0.2534722222222222,
+    "auc": 0.5324094167952675,
+    "inner_val_balacc": 0.4634189503488725,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 3,
+    "n_test": 576,
+    "test_subjects": [
+      "12"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2795138888888889,
+    "cohen_kappa": 0.03935185185185186,
+    "weighted_f1": 0.2638829305514023,
+    "accuracy": 0.2795138888888889,
+    "auc": 0.5290798611111112,
+    "inner_val_balacc": 0.6890442242221997,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 4,
+    "n_test": 576,
+    "test_subjects": [
+      "13"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2951388888888889,
+    "cohen_kappa": 0.06018518518518523,
+    "weighted_f1": 0.26624217444120696,
+    "accuracy": 0.2951388888888889,
+    "auc": 0.5378006044238683,
+    "inner_val_balacc": 0.5326035662520645,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 5,
+    "n_test": 576,
+    "test_subjects": [
+      "14"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2795138888888889,
+    "cohen_kappa": 0.03935185185185186,
+    "weighted_f1": 0.24245099871674305,
+    "accuracy": 0.2795138888888889,
+    "auc": 0.5338903356481481,
+    "inner_val_balacc": 0.47924882866484647,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 6,
+    "n_test": 576,
+    "test_subjects": [
+      "15"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3402777777777778,
+    "cohen_kappa": 0.12037037037037035,
+    "weighted_f1": 0.3039796791362821,
+    "accuracy": 0.3402777777777778,
+    "auc": 0.6167574909979423,
+    "inner_val_balacc": 0.4480356962281323,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 7,
+    "n_test": 576,
+    "test_subjects": [
+      "2"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2482638888888889,
+    "cohen_kappa": -0.0023148148148148806,
+    "weighted_f1": 0.21520220896411907,
+    "accuracy": 0.2482638888888889,
+    "auc": 0.5141722125771605,
+    "inner_val_balacc": 0.5126866552061213,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 8,
+    "n_test": 576,
+    "test_subjects": [
+      "3"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.30902777777777773,
+    "cohen_kappa": 0.07870370370370372,
+    "weighted_f1": 0.3027983622769157,
+    "accuracy": 0.3090277777777778,
+    "auc": 0.5737445344650205,
+    "inner_val_balacc": 0.7215340277075538,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 9,
+    "n_test": 576,
+    "test_subjects": [
+      "4"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.265625,
+    "cohen_kappa": 0.02083333333333337,
+    "weighted_f1": 0.21667250592471057,
+    "accuracy": 0.265625,
+    "auc": 0.5205600565843621,
+    "inner_val_balacc": 0.5394209053830855,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 10,
+    "n_test": 576,
+    "test_subjects": [
+      "5"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2673611111111111,
+    "cohen_kappa": 0.02314814814814814,
+    "weighted_f1": 0.18079353770998824,
+    "accuracy": 0.2673611111111111,
+    "auc": 0.5063014403292181,
+    "inner_val_balacc": 0.529603599959551,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 11,
+    "n_test": 576,
+    "test_subjects": [
+      "6"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.2777777777777778,
+    "cohen_kappa": 0.03703703703703709,
+    "weighted_f1": 0.18995979448144085,
+    "accuracy": 0.2777777777777778,
+    "auc": 0.5826501414609054,
+    "inner_val_balacc": 0.5639515286345097,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 12,
+    "n_test": 576,
+    "test_subjects": [
+      "7"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.25,
+    "cohen_kappa": 0.0,
+    "weighted_f1": 0.10487152709004807,
+    "accuracy": 0.25,
+    "auc": 0.5288166313014403,
+    "inner_val_balacc": 0.6012741429871574,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 13,
+    "n_test": 576,
+    "test_subjects": [
+      "8"
+    ]
+  },
+  {
+    "balanced_accuracy": 0.3055555555555556,
+    "cohen_kappa": 0.07407407407407407,
+    "weighted_f1": 0.22890780713361358,
+    "accuracy": 0.3055555555555556,
+    "auc": 0.6060996977880659,
+    "inner_val_balacc": 0.49244530960326294,
+    "peak_vram_gb": 1.61,
+    "seed": 1011,
+    "fold": 14,
+    "n_test": 576,
+    "test_subjects": [
+      "9"
+    ]
+  }
+]

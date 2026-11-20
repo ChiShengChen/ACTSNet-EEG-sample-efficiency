@@ -18,8 +18,9 @@ FR = [0.10, 0.25, 0.50, 1.00]
 TAGS = ["f010", "f025", "f050", "f100"]
 
 # fixed categorical order + Okabe-Ito hues (validated, CVD-safe); same hues as Fig. 1
-SERIES = [("ACTSNet", "#0072B2", "o"), ("EEGNet", "#D55E00", "s"),
-          ("BigCNN (size-matched)", "#009E73", "^"), ("TapNet (AC → LSTM)", "#9E4B8A", "D")]
+SERIES = [("ACTSNet", "#0072B2", "o"), ("ACTSNet-c (corrected AC)", "#56B4E9", "v"),
+          ("EEGNet", "#D55E00", "s"), ("BigCNN (size-matched)", "#009E73", "^"),
+          ("TapNet (recurrent branch)", "#9E4B8A", "D")]
 INK, MUTED, GRID = "#1f1f1f", "#5c5c5c", "#e6e6e6"
 
 
@@ -34,23 +35,22 @@ def fold_stats(path):
     return v.mean(), v.std(), len(v)
 
 
-# where each (corpus, model, fraction) lives — matched-batch runs where they exist
+# where each (corpus, model, fraction) lives: the same map the statistics use (r2_stats.loc).
+# Round 2: every point below 100% is a redrawn, stratified run in results/r2/.
+import r2_stats as S
+
+KEY = {"ACTSNet": "v1", "ACTSNet-c (corrected AC)": "acfix", "EEGNet": "eegnet",
+       "BigCNN (size-matched)": "bigcnn", "TapNet (recurrent branch)": "tapnet"}
+
+
 def loc(ds, model, tag):
-    if model == "ACTSNet":
-        if ds == "mumtaz":
-            return f"h1_recheck/mumtaz_v1_{tag}"
-        full = {"seed_iv": "seed_iv", "tuab": "tuab", "cavanagh": "cavanagh_v1"}[ds]
-        return full if tag == "f100" else f"h1/{ds}_v1_{tag}"
-    key = {"EEGNet": "eegnet", "BigCNN (size-matched)": "bigcnn", "TapNet (AC → LSTM)": "tapnet"}[model]
-    if ds == "mumtaz" and key in ("eegnet", "bigcnn"):
-        return f"h1_recheck/mumtaz_{key}_{tag}"
-    return f"planB/{ds}_{key}_{tag}"
+    return S.loc(ds, KEY[model], tag)
 
 
 PANELS = [("seed_iv", "SEED-IV", "4-class emotion · 15 subjects", 0.25, (0.22, 0.40)),
           ("mumtaz", "Mumtaz MDD", "58 subjects", 0.50, (0.45, 1.00)),
           ("cavanagh", "Cavanagh", "BDI labels · 119 subjects", 0.50, (0.45, 0.70)),
-          ("tuab", "TUAB", "2329 subjects", 0.50, (0.58, 0.82))]
+          ("tuab", "TUAB", "2329 subjects", 0.50, (0.50, 0.82))]
 
 plt.rcParams.update({"font.family": ["Nimbus Sans", "FreeSans", "Helvetica", "Arial", "DejaVu Sans"],
                      "font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
@@ -88,7 +88,7 @@ for ax, (ds, title, sub, chance, ylim) in zip(axes, PANELS):
 axes[0].set_ylabel("Balanced accuracy (fold mean ± SD)", fontsize=8, color=INK)
 fig.text(0.5, 0.02, "Training subjects (% of the training fold; log scale)", ha="center", fontsize=8, color=INK)
 handles, labels = axes[0].get_legend_handles_labels()
-fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False, fontsize=7.5,
+fig.legend(handles, labels, loc="upper center", ncol=5, frameon=False, fontsize=7,
            bbox_to_anchor=(0.5, 1.02), handlelength=2.2, columnspacing=1.6)
 fig.tight_layout(rect=(0, 0.05, 1, 0.90), w_pad=1.2)
 os.makedirs("paper/figures", exist_ok=True)

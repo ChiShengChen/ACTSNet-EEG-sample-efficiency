@@ -1,0 +1,57 @@
+{
+  "dataset": "mumtaz",
+  "protocol": "GroupKFold(10)",
+  "n_classes": 2,
+  "n_subjects": 58,
+  "x_shape": [
+    1158,
+    95,
+    2560
+  ],
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1011,
+    2024,
+    31,
+    7,
+    99,
+    5
+  ],
+  "epochs": 100,
+  "class_weight": true,
+  "train_frac": 0.5,
+  "encoder": "actsnet",
+  "multiscale": "on",
+  "episodic": false,
+  "ac_fix": "none",
+  "batch_size": 32,
+  "branch": "lstm",
+  "head": "proto",
+  "n_results": 100,
+  "elapsed_sec": 20766.2,
+  "metrics": {
+    "balanced_accuracy": {
+      "mean": 0.775709935897436,
+      "std": 0.11513161421832518
+    },
+    "cohen_kappa": {
+      "mean": 0.5412093648670085,
+      "std": 0.22793405838847303
+    },
+    "weighted_f1": {
+      "mean": 0.7694741623487503,
+      "std": 0.113463579948519
+    },
+    "accuracy": {
+      "mean": 0.7731028248587571,
+      "std": 0.11172556367604047
+    },
+    "auc": {
+      "mean": 0.8740848958333335,
+      "std": 0.11990415530112601
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "dataset": "seed_iv",
+  "model": "eegnet",
+  "collapse_bands": false,
+  "protocol": "LOSO (15 folds)",
+  "n_classes": 4,
+  "n_subjects": 15,
+  "x_shape": [
+    8640,
+    95,
+    1024
+  ],
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1011
+  ],
+  "epochs": 100,
+  "class_weight": false,
+  "train_frac": 0.25,
+  "n_results": 75,
+  "elapsed_sec": 20289.9,
+  "metrics": {
+    "balanced_accuracy": {
+      "mean": 0.28800925925925924,
+      "std": 0.028816757646584788
+    },
+    "cohen_kappa": {
+      "mean": 0.05067901234567901,
+      "std": 0.03842234352877971
+    },
+    "weighted_f1": {
+      "mean": 0.26528563046075543,
+      "std": 0.039312905450878836
+    },
+    "accuracy": {
+      "mean": 0.2880092592592593,
+      "std": 0.028816757646584788
+    },
+    "auc": {
+      "mean": 0.549912926526063,
+      "std": 0.03174083915908746
+    }
+  }
+}

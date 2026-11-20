@@ -1,0 +1,50 @@
+{
+  "dataset": "tuab",
+  "protocol": "GroupKFold(10)",
+  "n_classes": 2,
+  "n_subjects": 2329,
+  "x_shape": [
+    14965,
+    95,
+    2560
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "epochs": 100,
+  "class_weight": true,
+  "train_frac": 0.25,
+  "encoder": "actsnet",
+  "multiscale": "on",
+  "episodic": false,
+  "ac_fix": "none",
+  "batch_size": 64,
+  "branch": "ac",
+  "head": "proto",
+  "n_results": 30,
+  "elapsed_sec": 38237.1,
+  "metrics": {
+    "balanced_accuracy": {
+      "mean": 0.7543730523921648,
+      "std": 0.017639092063112184
+    },
+    "cohen_kappa": {
+      "mean": 0.5080750551009703,
+      "std": 0.03459361544512841
+    },
+    "weighted_f1": {
+      "mean": 0.7545895781970253,
+      "std": 0.01685091000148143
+    },
+    "accuracy": {
+      "mean": 0.7546719435154218,
+      "std": 0.016789475215828964
+    },
+    "auc": {
+      "mean": 0.8331566929108886,
+      "std": 0.020081347563970574
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "dataset": "seed_iv",
+  "protocol": "LOSO (15 folds)",
+  "n_classes": 4,
+  "n_subjects": 15,
+  "x_shape": [
+    8640,
+    95,
+    1024
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "epochs": 100,
+  "class_weight": false,
+  "train_frac": 1.0,
+  "encoder": "bigcnn",
+  "multiscale": "on",
+  "episodic": true,
+  "ac_fix": "none",
+  "batch_size": 64,
+  "branch": "ac",
+  "head": "proto",
+  "n_results": 45,
+  "elapsed_sec": 50345.3,
+  "metrics": {
+    "balanced_accuracy": {
+      "mean": 0.36670524691358025,
+      "std": 0.048663288918319246
+    },
+    "cohen_kappa": {
+      "mean": 0.1556069958847737,
+      "std": 0.06488438522442568
+    },
+    "weighted_f1": {
+      "mean": 0.3474817248145039,
+      "std": 0.05607309253340829
+    },
+    "accuracy": {
+      "mean": 0.36670524691358025,
+      "std": 0.048663288918319246
+    },
+    "auc": {
+      "mean": 0.6437002564871971,
+      "std": 0.04616370068694387
+    }
+  }
+}

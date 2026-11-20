@@ -222,23 +222,62 @@ def balanced_support_idx(idx, y, max_support, seed):
     return out
 
 
-def subsample_train_subjects(train_idx, groups, frac, seed):
-    """Keep a random `frac` of the TRAINING subjects (group-level) for H1 low-data
-    curves. Test fold is untouched. Deterministic per seed; always keeps >=1 subject.
+def subsample_train_subjects(train_idx, groups, frac, seed, y=None):
+    """Keep a random `frac` of the TRAINING subjects (group-level) for the learning
+    curves. Test fold is untouched; always keeps >=1 subject.
+
+    Round-2 protocol (Reviewer V, comment 2, JMIR ms#107929):
+      * the draw is independent in every fold: it is seeded by the run seed AND a
+        CRC32 of the fold's training-subject list. (The first submission seeded it by
+        the run seed alone, so one seed reused the same subject positions in every
+        fold; an interim version used Python's hash() of the subject names, which is
+        salted per process for strings and therefore neither reproducible nor shared
+        between models.) CRC32 is process-independent, so every model sees the SAME
+        subjects in a given (seed, fold) and the comparisons stay paired.
+      * the draw is stratified by subject class (the majority label of the subject's
+        windows; TUAB has a few subjects with both normal and abnormal recordings,
+        Mumtaz and Cavanagh have none): seats are allocated to classes in proportion to the
+        fold's training subjects (largest remainder), with at least one subject per
+        class whenever k >= number of classes. Where every subject contributes all
+        classes (SEED-IV) there is nothing to stratify and the draw is simple random.
     """
     if frac >= 1.0:
         return train_idx
+    import zlib
     g = groups[train_idx]
     uniq = np.unique(g)
     k = max(1, int(round(len(uniq) * frac)))
-    # The draw is seeded by the run seed AND the identity of the training fold. The
-    # original implementation used the seed alone, so within a seed nearly the same
-    # subject positions were drawn in every fold (at 10% each seed used ~2 distinct
-    # SEED-IV subjects across 15 folds, and one seed drew controls only on Mumtaz).
-    # All results reported before 2026-09-13 used the seed-only draw; see Methods.
-    fold_tag = int(np.uint32(hash(tuple(uniq.tolist())) & 0xFFFFFFFF))
+    fold_tag = zlib.crc32("|".join(str(u) for u in uniq.tolist()).encode())
     rng = np.random.RandomState((seed * 1000 + 7 + fold_tag) % (2 ** 32))
-    keep = set(rng.choice(uniq, k, replace=False).tolist())
+    strata = None
+    if y is not None:
+        yt = y[train_idx]
+        lab = {}
+        for u in uniq:                               # majority label of the subject's windows
+            lab[u] = int(np.bincount(yt[g == u]).argmax())
+        mixed = any(len(np.unique(yt[g == u])) > 1 for u in uniq[:50])
+        # SEED-IV: every subject holds every class in equal number -> nothing to stratify
+        balanced_within = mixed and all(
+            len(set(np.bincount(yt[g == u]).tolist())) == 1 for u in uniq[:50])
+        if not balanced_within and len(set(lab.values())) > 1:
+            strata = {}
+            for u in uniq:
+                strata.setdefault(lab[u], []).append(u)
+    if strata is None or k < len(strata):
+        keep = set(rng.choice(uniq, k, replace=False).tolist())
+    else:
+        classes = sorted(strata)
+        quota = np.array([len(strata[c]) * k / len(uniq) for c in classes])
+        seats = np.maximum(1, np.floor(quota).astype(int))
+        while seats.sum() > k:                       # the >=1 floor overshot
+            seats[np.argmax(seats)] -= 1
+        rem = quota - np.floor(quota)
+        while seats.sum() < k:                       # largest remainder
+            cand = [i for i in np.argsort(-rem) if seats[i] < len(strata[classes[i]])]
+            i = cand[0]; seats[i] += 1; rem[i] = -1.0
+        keep = set()
+        for c, n in zip(classes, seats):
+            keep.update(rng.choice(np.array(strata[c]), int(n), replace=False).tolist())
     return train_idx[np.isin(g, list(keep))]
 
 
@@ -286,7 +325,7 @@ def trainability_gate(inner_tr, groups, batch_size, seed, tag):
 # ── one fold ────────────────────────────────────────────────────────────────
 def run_fold(X, y, groups, train_idx, test_idx, n_classes, args, device, seed):
     if getattr(args, "train_frac", 1.0) < 1.0:
-        train_idx = subsample_train_subjects(train_idx, groups, args.train_frac, seed)
+        train_idx = subsample_train_subjects(train_idx, groups, args.train_frac, seed, y)
     inner_tr, inner_val = inner_split(train_idx, y, groups, args.inner_val_frac, seed)
 
     cfg = ACTSNetConfig(
@@ -301,7 +340,8 @@ def run_fold(X, y, groups, train_idx, test_idx, n_classes, args, device, seed):
     # 支撐集建構、訓練迴圈、選模準則全部相同。
     from crossover import build_model
     model = build_model(cfg, getattr(args, "encoder", "actsnet"),
-                        getattr(args, "multiscale", "on")).to(device)
+                        getattr(args, "multiscale", "on"),
+                        getattr(args, "ac_fix", "none")).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
     cw = class_weight_from(y[inner_tr], n_classes, device) if args.class_weight else None
 
@@ -381,6 +421,11 @@ def main():
     ap.add_argument("--episodic", action="store_true",
                     help="editor #3: split each training batch into disjoint support/query "
                          "halves instead of using the batch as its own support set")
+    ap.add_argument("--ac_fix", default="none", choices=["none", "pool_norm", "no_norm"],
+                    help="round 2 (Reviewer V #1 / editor #9): corrected AC branch. none = "
+                         "released implementation (branch output identically 0); pool_norm = "
+                         "average over time first, then normalise across features; no_norm = "
+                         "drop the final normalisation")
     ap.add_argument("--branch", default="ac", choices=["ac", "lstm"],
                     help="H2 ablation: AC (default) or LSTM (TapNet original) branch")
     ap.add_argument("--head", default="proto", choices=["proto", "softmax"],
@@ -436,6 +481,7 @@ def main():
         "seeds": args.seeds, "epochs": args.epochs, "class_weight": args.class_weight,
         "train_frac": args.train_frac, "encoder": args.encoder,
         "multiscale": args.multiscale, "episodic": args.episodic,
+        "ac_fix": args.ac_fix, "batch_size": args.batch_size,
         "branch": args.branch, "head": args.head,
         "n_results": len(per_fold), "elapsed_sec": round(time.time() - t0, 1),
         "metrics": {k: {"mean": agg(k)[0], "std": agg(k)[1]}

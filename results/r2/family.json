@@ -1,0 +1,546 @@
+[
+ {
+  "label": "SEED-IV 100%: ACTSNet vs EEGNet",
+  "a_dir": "seed_iv",
+  "b_dir": "planB/seed_iv_eegnet_f100",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.34945987654320987,
+  "b": 0.3292052469135802,
+  "delta": 0.020254629629629636,
+  "ci": [
+   0.006712962962962976,
+   0.03433738425925923
+  ],
+  "p": 0.02459716796875,
+  "missing": false,
+  "p_holm": 0.46734619140625
+ },
+ {
+  "label": "TUAB 100%: ACTSNet vs EEGNet",
+  "a_dir": "tuab",
+  "b_dir": "planB/tuab_eegnet_f100",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.7734507977533939,
+  "b": 0.7724123483368064,
+  "delta": 0.0010384494165873947,
+  "ci": [
+   -0.002597696833343169,
+   0.004561624554197247
+  ],
+  "p": 0.76953125,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "MDD 100%: ACTSNet vs EEGNet",
+  "a_dir": "h1_recheck/mumtaz_v1_f100",
+  "b_dir": "h1_recheck/mumtaz_eegnet_f100",
+  "n": 10,
+  "n_zero": 1,
+  "a": 0.8721153846153846,
+  "b": 0.9074893162393162,
+  "delta": -0.035373931623931675,
+  "ci": [
+   -0.0944041132478633,
+   0.03347222222222209
+  ],
+  "p": 0.30078125,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "Cavanagh 100%: ACTSNet vs EEGNet",
+  "a_dir": "cavanagh_v1",
+  "b_dir": "planB/cavanagh_eegnet_f100",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.6092081515181949,
+  "b": 0.5465488055665451,
+  "delta": 0.06265934595164974,
+  "ci": [
+   0.03465419246177782,
+   0.08965756093548609
+  ],
+  "p": 0.00390625,
+  "missing": false,
+  "p_holm": 0.09765625
+ },
+ {
+  "label": "SEED-IV 10%: ACTSNet vs EEGNet",
+  "a_dir": "r2/seed_iv_v1_f010",
+  "b_dir": "r2/seed_iv_eegnet_f010",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.2837731481481482,
+  "b": 0.2595601851851852,
+  "delta": 0.02421296296296295,
+  "ci": [
+   0.017222222222222226,
+   0.031482060185185165
+  ],
+  "p": 0.0001220703125,
+  "missing": false,
+  "p_holm": 0.003662109375
+ },
+ {
+  "label": "MDD 10%: ACTSNet vs EEGNet",
+  "a_dir": "r2/mumtaz_v1_f010",
+  "b_dir": "r2/mumtaz_eegnet_f010",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.6992387820512821,
+  "b": 0.6211410256410257,
+  "delta": 0.07809775641025642,
+  "ci": [
+   0.050200881410256415,
+   0.10103629807692306
+  ],
+  "p": 0.00390625,
+  "missing": false,
+  "p_holm": 0.09765625
+ },
+ {
+  "label": "SEED-IV 25%: ACTSNet vs EEGNet",
+  "a_dir": "r2/seed_iv_v1_f025",
+  "b_dir": "r2/seed_iv_eegnet_f025",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.31502314814814814,
+  "b": 0.2880092592592593,
+  "delta": 0.027013888888888882,
+  "ci": [
+   0.021064814814814824,
+   0.03395891203703701
+  ],
+  "p": 6.103515625e-05,
+  "missing": false,
+  "p_holm": 0.001953125
+ },
+ {
+  "label": "MDD 25%: ACTSNet vs EEGNet",
+  "a_dir": "r2/mumtaz_v1_f025",
+  "b_dir": "r2/mumtaz_eegnet_f025",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.759334935897436,
+  "b": 0.7830544871794871,
+  "delta": -0.023719551282051332,
+  "ci": [
+   -0.06267239583333341,
+   0.0200401041666666
+  ],
+  "p": 0.232421875,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "SEED-IV 50%: ACTSNet vs EEGNet",
+  "a_dir": "r2/seed_iv_v1_f050",
+  "b_dir": "r2/seed_iv_eegnet_f050",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.3313425925925927,
+  "b": 0.2995833333333334,
+  "delta": 0.03175925925925926,
+  "ci": [
+   0.02099537037037037,
+   0.043126157407407384
+  ],
+  "p": 0.00030517578125,
+  "missing": false,
+  "p_holm": 0.00885009765625
+ },
+ {
+  "label": "MDD 50%: ACTSNet vs EEGNet",
+  "a_dir": "r2/mumtaz_v1_f050",
+  "b_dir": "r2/mumtaz_eegnet_f050",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.8271650641025641,
+  "b": 0.858139423076923,
+  "delta": -0.030974358974358983,
+  "ci": [
+   -0.08288125,
+   0.022085416666666535
+  ],
+  "p": 0.16015625,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "MDD 10%: ACTSNet vs BigCNN",
+  "a_dir": "r2/mumtaz_v1_f010",
+  "b_dir": "r2/mumtaz_bigcnn_f010",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.6992387820512821,
+  "b": 0.5998621794871795,
+  "delta": 0.0993766025641026,
+  "ci": [
+   0.06808129006410259,
+   0.13458701923076927
+  ],
+  "p": 0.001953125,
+  "missing": false,
+  "p_holm": 0.05078125
+ },
+ {
+  "label": "SEED-IV 10%: ACTSNet vs BigCNN",
+  "a_dir": "r2/seed_iv_v1_f010",
+  "b_dir": "r2/seed_iv_bigcnn_f010",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.2837731481481482,
+  "b": 0.2749305555555555,
+  "delta": 0.008842592592592603,
+  "ci": [
+   0.004027777777777797,
+   0.014074074074074079
+  ],
+  "p": 0.0067138671875,
+  "missing": false,
+  "p_holm": 0.1409912109375
+ },
+ {
+  "label": "Cavanagh 10%: ACTSNet vs BigCNN",
+  "a_dir": "r2/cavanagh_v1_f010",
+  "b_dir": "r2/cavanagh_bigcnn_f010",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.5222480524546631,
+  "b": 0.5253954750705042,
+  "delta": -0.0031474226158411944,
+  "ci": [
+   -0.030584352251078428,
+   0.022686291278443304
+  ],
+  "p": 0.845703125,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "MDD 25%: ACTSNet vs BigCNN",
+  "a_dir": "r2/mumtaz_v1_f025",
+  "b_dir": "r2/mumtaz_bigcnn_f025",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.759334935897436,
+  "b": 0.775809294871795,
+  "delta": -0.016474358974359005,
+  "ci": [
+   -0.05070873397435903,
+   0.016302964743589717
+  ],
+  "p": 0.447265625,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "SEED-IV 25%: ACTSNet vs BigCNN",
+  "a_dir": "r2/seed_iv_v1_f025",
+  "b_dir": "r2/seed_iv_bigcnn_f025",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.31502314814814814,
+  "b": 0.30377314814814815,
+  "delta": 0.01124999999999999,
+  "ci": [
+   0.0016203703703703794,
+   0.02189872685185183
+  ],
+  "p": 0.0916748046875,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "Cavanagh 25%: ACTSNet vs BigCNN",
+  "a_dir": "r2/cavanagh_v1_f025",
+  "b_dir": "r2/cavanagh_bigcnn_f025",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.5042524293475508,
+  "b": 0.5176749822392587,
+  "delta": -0.013422552891708095,
+  "ci": [
+   -0.04074887917110994,
+   0.019119338494702633
+  ],
+  "p": 0.375,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "MDD 100%: ACTSNet vs ShallowConvNet",
+  "a_dir": "h1_recheck/mumtaz_v1_f100",
+  "b_dir": "h1_recheck/mumtaz_shallowconv_f100",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.8721153846153846,
+  "b": 0.8824305555555556,
+  "delta": -0.010315170940170959,
+  "ci": [
+   -0.05357986111111114,
+   0.04111191239316233
+  ],
+  "p": 0.388671875,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "SEED-IV 100%: ACTSNet vs TapNet (adds LSTM branch)",
+  "a_dir": "seed_iv",
+  "b_dir": "planB/seed_iv_tapnet_f100",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.34945987654320987,
+  "b": 0.32175925925925924,
+  "delta": 0.027700617283950613,
+  "ci": [
+   0.01682098765432099,
+   0.03869695216049383
+  ],
+  "p": 0.00030517578125,
+  "missing": false,
+  "p_holm": 0.00885009765625
+ },
+ {
+  "label": "SEED-IV 100%: prototypical vs softmax head",
+  "a_dir": "seed_iv",
+  "b_dir": "ablation/seed_iv_ac_softmax",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.34945987654320987,
+  "b": 0.3260416666666667,
+  "delta": 0.023418209876543215,
+  "ci": [
+   0.010878665123456793,
+   0.03572627314814815
+  ],
+  "p": 0.00408935546875,
+  "missing": false,
+  "p_holm": 0.09765625
+ },
+ {
+  "label": "SEED-IV 100%: with vs without multi-scale branch",
+  "a_dir": "seed_iv",
+  "b_dir": "planC/seed_iv_no_multiscale",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.34945987654320987,
+  "b": 0.25081018518518516,
+  "delta": 0.09864969135802469,
+  "ci": [
+   0.07743055555555557,
+   0.11878858024691356
+  ],
+  "p": 6.103515625e-05,
+  "missing": false,
+  "p_holm": 0.001953125
+ },
+ {
+  "label": "SEED-IV 100%: default vs disjoint support/query",
+  "a_dir": "seed_iv",
+  "b_dir": "planC/seed_iv_episodic",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.34945987654320987,
+  "b": 0.34945987654320987,
+  "delta": 1.4802973661668754e-17,
+  "ci": [
+   -0.009297839506172807,
+   0.00871913580246914
+  ],
+  "p": 0.87890625,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "SEED-IV 25%: BigCNN proto vs softmax head",
+  "a_dir": "r2/seed_iv_bigcnnproto_f025",
+  "b_dir": "r2/seed_iv_bigcnn_f025",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.316712962962963,
+  "b": 0.30377314814814815,
+  "delta": 0.012939814814814814,
+  "ci": [
+   0.007869791666666643,
+   0.01789351851851852
+  ],
+  "p": 0.0006103515625,
+  "missing": false,
+  "p_holm": 0.0164794921875
+ },
+ {
+  "label": "SEED-IV 50%: BigCNN proto vs softmax head",
+  "a_dir": "r2/seed_iv_bigcnnproto_f050",
+  "b_dir": "r2/seed_iv_bigcnn_f050",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.33219907407407406,
+  "b": 0.32833333333333337,
+  "delta": 0.0038657407407407455,
+  "ci": [
+   -0.0034953703703703657,
+   0.01111111111111112
+  ],
+  "p": 0.4295654296875,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "MDD 100%: BigCNN proto vs softmax head",
+  "a_dir": "planC/mumtaz_bigcnnproto_f100",
+  "b_dir": "h1_recheck/mumtaz_bigcnn_f100",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.7647863247863249,
+  "b": 0.8852029914529915,
+  "delta": -0.12041666666666669,
+  "ci": [
+   -0.23389583333333333,
+   -0.03999652777777781
+  ],
+  "p": 0.005859375,
+  "missing": false,
+  "p_holm": 0.12890625
+ },
+ {
+  "label": "SEED-IV 100%: ACTSNet-c vs ACTSNet",
+  "a_dir": "r2/seed_iv_acfix_f100",
+  "b_dir": "seed_iv",
+  "n": 15,
+  "n_zero": 1,
+  "a": 0.3545524691358025,
+  "b": 0.34945987654320987,
+  "delta": 0.0050925925925925895,
+  "ci": [
+   -0.0040904706790123434,
+   0.014737654320987637
+  ],
+  "p": 0.399658203125,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "SEED-IV 10%: ACTSNet-c vs ACTSNet",
+  "a_dir": "r2/seed_iv_acfix_f010",
+  "b_dir": "r2/seed_iv_v1_f010",
+  "n": 15,
+  "n_zero": 0,
+  "a": 0.28268518518518515,
+  "b": 0.2837731481481482,
+  "delta": -0.0010879629629629666,
+  "ci": [
+   -0.00673668981481482,
+   0.004212962962962959
+  ],
+  "p": 0.94512939453125,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "MDD 100%: ACTSNet-c vs ACTSNet",
+  "a_dir": "r2/mumtaz_acfix_f100",
+  "b_dir": "h1_recheck/mumtaz_v1_f100",
+  "n": 10,
+  "n_zero": 1,
+  "a": 0.8781730769230769,
+  "b": 0.8721153846153846,
+  "delta": 0.006057692307692331,
+  "ci": [
+   -0.005277777777777781,
+   0.016089743589743598
+  ],
+  "p": 0.2890625,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "MDD 10%: ACTSNet-c vs ACTSNet",
+  "a_dir": "r2/mumtaz_acfix_f010",
+  "b_dir": "r2/mumtaz_v1_f010",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.7016185897435896,
+  "b": 0.6992387820512821,
+  "delta": 0.002379807692307667,
+  "ci": [
+   -0.016673076923076947,
+   0.01977135416666663
+  ],
+  "p": 0.642578125,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "Cavanagh 100%: ACTSNet-c vs ACTSNet",
+  "a_dir": "r2/cavanagh_acfix_f100",
+  "b_dir": "cavanagh_v1",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.5939948567099663,
+  "b": 0.6092081515181949,
+  "delta": -0.015213294808228483,
+  "ci": [
+   -0.026134932172278254,
+   -0.004899073810710937
+  ],
+  "p": 0.013671875,
+  "missing": false,
+  "p_holm": 0.2734375
+ },
+ {
+  "label": "Cavanagh 10%: ACTSNet-c vs ACTSNet",
+  "a_dir": "r2/cavanagh_acfix_f010",
+  "b_dir": "r2/cavanagh_v1_f010",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.5150938587888854,
+  "b": 0.5222480524546631,
+  "delta": -0.007154193665777747,
+  "ci": [
+   -0.020017557480374707,
+   0.002725093773130061
+  ],
+  "p": 0.4921875,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "TUAB 100%: ACTSNet-c vs ACTSNet",
+  "a_dir": "r2/tuab_acfix_f100",
+  "b_dir": "tuab",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.7759770640967223,
+  "b": 0.7734507977533939,
+  "delta": 0.0025262663433284426,
+  "ci": [
+   -0.0010717070856603222,
+   0.006101565182166463
+  ],
+  "p": 0.16015625,
+  "missing": false,
+  "p_holm": 1.0
+ },
+ {
+  "label": "TUAB 10%: ACTSNet-c vs ACTSNet",
+  "a_dir": "r2/tuab_acfix_f010",
+  "b_dir": "r2/tuab_v1_f010",
+  "n": 10,
+  "n_zero": 0,
+  "a": 0.7351763926422905,
+  "b": 0.7347291292406107,
+  "delta": 0.00044726340167969834,
+  "ci": [
+   -0.006696321772741488,
+   0.007271515320513081
+  ],
+  "p": 1.0,
+  "missing": false,
+  "p_holm": 1.0
+ }
+]
