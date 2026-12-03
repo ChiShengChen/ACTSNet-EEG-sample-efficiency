@@ -384,6 +384,85 @@ def sig_list():
     return "; ".join(f"{c['label']} ({_p(c['p_holm'])})" for c in FAM if c["p_holm"] < 0.05)
 
 
+# ── supplementary analyses under the modified protocol (EEGNet-anatomy project) ──
+# Read from that project's result files; path override: P3_RESULTS.
+# Order: P3_RESULTS, the sibling project (the source), then the copy shipped in results/p3
+# (written by revision/sync_p3.py; this is what the appendix and the public repository hold).
+_P3SRC = os.path.join(os.path.dirname(ROOT), "EEGNet_anatomy", "results")
+P3 = os.environ.get("P3_RESULTS", _P3SRC if os.path.isdir(_P3SRC) else os.path.join(ROOT, "results", "p3"))
+P3DS = dict(mdd="MDD", cav="Cavanagh", seed="SEED-IV", tuab="TUAB")
+P3PCT = [10, 25, 50, 100]
+_p3 = {}
+
+
+def _p3json(rel):
+    if rel not in _p3:
+        _p3[rel] = json.load(open(os.path.join(P3, rel)))
+    return _p3[rel]
+
+
+def p3_h2(ds, pct):
+    """Pre-specified non-inferiority test, linear model vs EEGNet (a = linear, b = EEGNet)."""
+    hit = [c for c in _p3json("stats_paper3.json")["families"]["H2 linear non-inferiority (primary)"]
+           if c["label"].startswith(f"{P3DS[ds]} {pct}%:")]
+    assert len(hit) == 1 and not hit[0]["missing"], (ds, pct)
+    return hit[0]
+
+
+def p3_h2_cells(sig=True):
+    return [(d, q) for d in P3DS for q in P3PCT if (p3_h2(d, q)["p_holm"] < 0.05) == sig]
+
+
+def p3_h2_row(ds):
+    return [P3DS[ds]] + [f"{f(p3_h2(ds, q)['a'])} / {f(p3_h2(ds, q)['b'])}"
+                         + ("*" if p3_h2(ds, q)["p_holm"] < 0.05 else "") for q in P3PCT]
+
+
+def p3_runs(sub, ds, model, pct):
+    draws = (0,) if pct == 100 else (1, 2, 3)
+    out = []
+    for d in draws:
+        out += _p3json(os.path.join(sub, f"{DS[ds]}_{model}_f{pct:03d}_d{d}", "per_fold.json"))
+    assert len(out) == 30 * len(draws), (sub, ds, model, pct, len(out))
+    return out
+
+
+def p3_v2(ds, model, pct, key=BA):
+    """Mean over folds (runs averaged within fold) under the modified protocol."""
+    r = p3_runs("dyn_v2", ds, model, pct)
+    return float(np.mean([np.mean([x[key] for x in r if x["fold"] == k]) for k in sorted({x["fold"] for x in r})]))
+
+
+def p3_shift(ds, model, pct):
+    """Modified protocol minus the main analysis (unpaired; different subject draws)."""
+    return p3_v2(ds, model, pct) - v(ds, model, f"f{pct:03d}")
+
+
+def p3_shifts():
+    return [p3_shift(d, m, q) for d in ("mdd", "cav") for m in ("eegnet", "bigcnn") for q in (10, 25, 50)]
+
+
+def p3_v2_row(ds, model, name):
+    return [P3DS[ds], name] + [f"{b(ds, model, f'f{q:03d}')} / {f(p3_v2(ds, model, q))}" for q in P3PCT]
+
+
+def p3_lock(pct, ds="mdd", model="eegnet"):
+    """Runs logged under the main checkpoint rule: checkpoint taken at epoch 1 or 2."""
+    r = p3_runs("dyn", ds, model, pct)
+    early = [x[BA] for x in r if x["best_epoch"] <= 2]
+    rest = [x[BA] for x in r if x["best_epoch"] > 2]
+    return dict(n=len(early), total=len(r), early=float(np.mean(early)) if early else None,
+                rest=float(np.mean(rest)))
+
+
+def p3_h6():
+    return _p3json("stats_h6.json")
+
+
+def p3_p(p):
+    return _p(p)
+
+
 # ── template filling ─────────────────────────────────────────────────────────
 _SLOT = re.compile(r"⟦(.+?)⟧", re.S)
 _NS = {k: val for k, val in globals().items() if not k.startswith("_")}

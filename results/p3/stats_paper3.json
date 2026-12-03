@@ -1,0 +1,1256 @@
+{
+ "families": {
+  "H1 training variance (primary)": [
+   {
+    "label": "Cavanagh 10%: init SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 9,
+    "a": 0.036690565048367034,
+    "b": 0.036895987511619585,
+    "delta": -0.00020542246325254383,
+    "ci_delta": [
+     -0.019302436942791386,
+     0.016502536624000138
+    ],
+    "rb": 0.1111111111111111,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.8203125,
+    "valid_units": 18,
+    "units": 30,
+    "cell": [
+     "cavanagh",
+     10
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "Cavanagh 25%: init SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.04051768491704235,
+    "b": 0.03396754481608026,
+    "delta": 0.0065501401009621,
+    "ci_delta": [
+     -0.003738535909766283,
+     0.016162140531118616
+    ],
+    "rb": 0.38181818181818183,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.322265625,
+    "valid_units": 28,
+    "units": 30,
+    "cell": [
+     "cavanagh",
+     25
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "Cavanagh 50%: init SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.028799549462096084,
+    "b": 0.031319578617330056,
+    "delta": -0.0025200291552339776,
+    "ci_delta": [
+     -0.010738800444556313,
+     0.007779552929071272
+    ],
+    "rb": -0.34545454545454546,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.375,
+    "valid_units": 30,
+    "units": 30,
+    "cell": [
+     "cavanagh",
+     50
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "Cavanagh 100%: init SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.03201028384163461,
+    "b": 0.023974798444423413,
+    "delta": 0.008035485397211205,
+    "ci_delta": [
+     -0.006324157720124779,
+     0.02482635213665732
+    ],
+    "rb": 0.23636363636363636,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.556640625,
+    "valid_units": 10,
+    "units": 10,
+    "cell": [
+     "cavanagh",
+     100
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "MDD 25%: init SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.025163537578759276,
+    "b": 0.048582504900997144,
+    "delta": -0.023418967322237867,
+    "ci_delta": [
+     -0.05114135274233082,
+     0.0009027287050843946
+    ],
+    "rb": -0.5272727272727272,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.16015625,
+    "valid_units": 22,
+    "units": 30,
+    "cell": [
+     "mumtaz",
+     25
+    ],
+    "p_holm": 0.9609375
+   },
+   {
+    "label": "MDD 50%: init SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.029859322298612722,
+    "b": 0.04470552999131809,
+    "delta": -0.014846207692705365,
+    "ci_delta": [
+     -0.032219796252955554,
+     0.0019385053585991995
+    ],
+    "rb": -0.6363636363636364,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.083984375,
+    "valid_units": 30,
+    "units": 30,
+    "cell": [
+     "mumtaz",
+     50
+    ],
+    "p_holm": 0.587890625
+   },
+   {
+    "label": "MDD 100%: init SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.02679786341732609,
+    "b": 0.03208577375658676,
+    "delta": -0.00528791033926067,
+    "ci_delta": [
+     -0.024817563495309503,
+     0.011572630727330287
+    ],
+    "rb": -0.13333333333333333,
+    "n_zero": 1,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.76171875,
+    "valid_units": 10,
+    "units": 10,
+    "cell": [
+     "mumtaz",
+     100
+    ],
+    "p_holm": 1.0
+   }
+  ],
+  "H2 linear non-inferiority (primary)": [
+   {
+    "label": "MDD 10%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.6864529914529915,
+    "b": 0.6866826923076922,
+    "delta": -0.00022970085470083723,
+    "ci_delta": [
+     -0.048956597222222176,
+     0.05273441951566946
+    ],
+    "rb": 0.41818181818181815,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.1376953125,
+    "linear_model": "svm",
+    "cell": [
+     "mumtaz",
+     10
+    ],
+    "ratio": 0.9996654919990356,
+    "p_holm": 0.6884765625
+   },
+   {
+    "label": "MDD 25%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7990277777777778,
+    "b": 0.8237606837606839,
+    "delta": -0.02473290598290595,
+    "ci_delta": [
+     -0.07952715455840458,
+     0.03009259259259265
+    ],
+    "rb": 0.3090909090909091,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.2158203125,
+    "linear_model": "svm",
+    "cell": [
+     "mumtaz",
+     25
+    ],
+    "ratio": 0.9699756173479973,
+    "p_holm": 0.86328125
+   },
+   {
+    "label": "MDD 50%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.8168856837606837,
+    "b": 0.8936609686609687,
+    "delta": -0.07677528490028493,
+    "ci_delta": [
+     -0.15103187321937322,
+     0.003941550925925746
+    ],
+    "rb": -0.38181818181818183,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.8623046875,
+    "linear_model": "svm",
+    "cell": [
+     "mumtaz",
+     50
+    ],
+    "ratio": 0.9140890252650036,
+    "p_holm": 0.86328125
+   },
+   {
+    "label": "MDD 100%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.8678846153846151,
+    "b": 0.9100694444444445,
+    "delta": -0.04218482905982908,
+    "ci_delta": [
+     -0.13572115384615388,
+     0.0435555555555553
+    ],
+    "rb": 0.16363636363636364,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.34765625,
+    "linear_model": "svm",
+    "cell": [
+     "mumtaz",
+     100
+    ],
+    "ratio": 0.9536465823379212,
+    "p_holm": 0.86328125
+   },
+   {
+    "label": "Cavanagh 10%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.5934161118794319,
+    "b": 0.529320336551979,
+    "delta": 0.06409577532745293,
+    "ci_delta": [
+     0.030733360794318317,
+     0.09788535265330038
+    ],
+    "rb": 0.9636363636363636,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.001953125,
+    "linear_model": "svm",
+    "cell": [
+     "cavanagh",
+     10
+    ],
+    "ratio": 1.1210907099186407,
+    "p_holm": 0.01953125
+   },
+   {
+    "label": "Cavanagh 25%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.5807784666474985,
+    "b": 0.5509915505640377,
+    "delta": 0.029786916083460808,
+    "ci_delta": [
+     -0.01420570492260025,
+     0.07119953102009471
+    ],
+    "rb": 0.7090909090909091,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.0244140625,
+    "linear_model": "svm",
+    "cell": [
+     "cavanagh",
+     25
+    ],
+    "ratio": 1.0540605678126436,
+    "p_holm": 0.146484375
+   },
+   {
+    "label": "Cavanagh 50%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.6205396549318551,
+    "b": 0.5450848403852129,
+    "delta": 0.07545481454664243,
+    "ci_delta": [
+     0.043613678221187585,
+     0.10539316900282977
+    ],
+    "rb": 1.0,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.0009765625,
+    "linear_model": "logreg",
+    "cell": [
+     "cavanagh",
+     50
+    ],
+    "ratio": 1.1384276519106973,
+    "p_holm": 0.013671875
+   },
+   {
+    "label": "Cavanagh 100%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.6210998025381923,
+    "b": 0.5821058517881702,
+    "delta": 0.038993950750022065,
+    "ci_delta": [
+     0.005006698036682697,
+     0.07846677938471998
+    ],
+    "rb": 0.9636363636363636,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.001953125,
+    "linear_model": "logreg",
+    "cell": [
+     "cavanagh",
+     100
+    ],
+    "ratio": 1.0669877319223584,
+    "p_holm": 0.01953125
+   },
+   {
+    "label": "SEED-IV 10%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 15,
+    "a": 0.2774768518518519,
+    "b": 0.2595601851851852,
+    "delta": 0.01791666666666665,
+    "ci_delta": [
+     0.008332754629629601,
+     0.028055555555555545
+    ],
+    "rb": 0.9833333333333333,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 6.103515625e-05,
+    "linear_model": "svm",
+    "cell": [
+     "seed_iv",
+     10
+    ],
+    "ratio": 1.0690270222063678,
+    "p_holm": 0.0009765625
+   },
+   {
+    "label": "SEED-IV 25%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 15,
+    "a": 0.29574074074074075,
+    "b": 0.2880092592592593,
+    "delta": 0.00773148148148148,
+    "ci_delta": [
+     -0.0021527777777777626,
+     0.018263888888888878
+    ],
+    "rb": 0.9,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.00042724609375,
+    "linear_model": "logreg",
+    "cell": [
+     "seed_iv",
+     25
+    ],
+    "ratio": 1.026844558752612,
+    "p_holm": 0.00640869140625
+   },
+   {
+    "label": "SEED-IV 50%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 15,
+    "a": 0.30953703703703705,
+    "b": 0.2995833333333334,
+    "delta": 0.009953703703703706,
+    "ci_delta": [
+     -0.0037268518518518536,
+     0.025185763888888883
+    ],
+    "rb": 0.85,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.001007080078125,
+    "linear_model": "svm",
+    "cell": [
+     "seed_iv",
+     50
+    ],
+    "ratio": 1.0332251583990106,
+    "p_holm": 0.013671875
+   },
+   {
+    "label": "SEED-IV 100%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 15,
+    "a": 0.31797839506172837,
+    "b": 0.3292052469135802,
+    "delta": -0.011226851851851846,
+    "ci_delta": [
+     -0.024113618827160475,
+     0.002470100308641965
+    ],
+    "rb": 0.18333333333333332,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.28070068359375,
+    "linear_model": "svm",
+    "cell": [
+     "seed_iv",
+     100
+    ],
+    "ratio": 0.965897105355678,
+    "p_holm": 0.86328125
+   },
+   {
+    "label": "TUAB 10%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7306363346561924,
+    "b": 0.7178243154692625,
+    "delta": 0.012812019186929846,
+    "ci_delta": [
+     0.00171610816062399,
+     0.023509809656376526
+    ],
+    "rb": 1.0,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.0009765625,
+    "linear_model": "svm",
+    "cell": [
+     "tuab",
+     10
+    ],
+    "ratio": 1.0178484051192307,
+    "p_holm": 0.013671875
+   },
+   {
+    "label": "TUAB 25%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7392644944273238,
+    "b": 0.7416078550410317,
+    "delta": -0.002343360613707901,
+    "ci_delta": [
+     -0.012447928412433897,
+     0.007561440004760466
+    ],
+    "rb": 1.0,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.0009765625,
+    "linear_model": "svm",
+    "cell": [
+     "tuab",
+     25
+    ],
+    "ratio": 0.9968401620913546,
+    "p_holm": 0.013671875
+   },
+   {
+    "label": "TUAB 50%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7403548044662395,
+    "b": 0.7619624636131828,
+    "delta": -0.021607659146943313,
+    "ci_delta": [
+     -0.029423517839805246,
+     -0.014591804359550457
+    ],
+    "rb": 0.8909090909090909,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.0048828125,
+    "linear_model": "logreg",
+    "cell": [
+     "tuab",
+     50
+    ],
+    "ratio": 0.971642095012816,
+    "p_holm": 0.0390625
+   },
+   {
+    "label": "TUAB 100%: linear >= 0.95 x EEGNet",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7478963931153146,
+    "b": 0.7724123483368064,
+    "delta": -0.02451595522149177,
+    "ci_delta": [
+     -0.034445717231270184,
+     -0.015948494203536976
+    ],
+    "rb": 0.7454545454545455,
+    "n_zero": 0,
+    "alternative": "greater",
+    "shift": 0.95,
+    "p": 0.0185546875,
+    "linear_model": "svm",
+    "cell": [
+     "tuab",
+     100
+    ],
+    "ratio": 0.9682605343191617,
+    "p_holm": 0.1298828125
+   }
+  ],
+  "H5 training dynamics (supporting)": [
+   {
+    "label": "Cavanagh 10%: settle epoch, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 3,
+    "a": 80.33333333333333,
+    "b": 72.66666666666667,
+    "delta": 7.666666666666667,
+    "ci_delta": [
+     -14.0,
+     22.5
+    ],
+    "rb": 0.6666666666666666,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.5,
+    "valid_units": 18,
+    "units": 30,
+    "cell": [
+     "cavanagh",
+     10
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "Cavanagh 10%: selected-epoch SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 9,
+    "a": 15.1735869586147,
+    "b": 20.319614895109435,
+    "delta": -5.146027936494731,
+    "ci_delta": [
+     -16.43579253258498,
+     7.086023574994163
+    ],
+    "rb": -0.4666666666666667,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.25,
+    "valid_units": 18,
+    "units": 30,
+    "cell": [
+     "cavanagh",
+     10
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "Cavanagh 25%: settle epoch, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 9,
+    "a": 78.33333333333333,
+    "b": 98.44444444444444,
+    "delta": -20.11111111111111,
+    "ci_delta": [
+     -35.05694444444445,
+     -6.833333333333333
+    ],
+    "rb": -0.9285714285714286,
+    "n_zero": 2,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.03125,
+    "valid_units": 28,
+    "units": 30,
+    "cell": [
+     "cavanagh",
+     25
+    ],
+    "p_holm": 0.375
+   },
+   {
+    "label": "Cavanagh 25%: selected-epoch SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 26.074023814214552,
+    "b": 24.134133170403974,
+    "delta": 1.9398906438105783,
+    "ci_delta": [
+     -4.704296075523508,
+     9.043938079071726
+    ],
+    "rb": 0.12727272727272726,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.76953125,
+    "valid_units": 28,
+    "units": 30,
+    "cell": [
+     "cavanagh",
+     25
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "Cavanagh 50%: settle epoch, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 6,
+    "a": 79.5,
+    "b": 98.16666666666667,
+    "delta": -18.666666666666668,
+    "ci_delta": [
+     -24.0,
+     -12.666666666666666
+    ],
+    "rb": -1.0,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.03125,
+    "valid_units": 30,
+    "units": 30,
+    "cell": [
+     "cavanagh",
+     50
+    ],
+    "p_holm": 0.375
+   },
+   {
+    "label": "Cavanagh 50%: selected-epoch SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 25.497942725564883,
+    "b": 23.11890039604975,
+    "delta": 2.379042329515131,
+    "ci_delta": [
+     -2.7538830381350583,
+     6.997306307176715
+    ],
+    "rb": 0.23636363636363636,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.556640625,
+    "valid_units": 30,
+    "units": 30,
+    "cell": [
+     "cavanagh",
+     50
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "Cavanagh 100%: settle epoch, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 4,
+    "a": 46.25,
+    "b": 76.0,
+    "delta": -29.75,
+    "ci_delta": [
+     -33.5,
+     -26.0
+    ],
+    "rb": -1.0,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.125,
+    "valid_units": 10,
+    "units": 10,
+    "cell": [
+     "cavanagh",
+     100
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "Cavanagh 100%: selected-epoch SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 17.913192816743653,
+    "b": 22.89659778730998,
+    "delta": -4.983404970566328,
+    "ci_delta": [
+     -17.3852037000279,
+     7.227710174728329
+    ],
+    "rb": -0.2,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.625,
+    "valid_units": 10,
+    "units": 10,
+    "cell": [
+     "cavanagh",
+     100
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "MDD 25%: settle epoch, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 31.9,
+    "b": 47.7,
+    "delta": -15.8,
+    "ci_delta": [
+     -34.35125,
+     3.85
+    ],
+    "rb": -0.6,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.10546875,
+    "valid_units": 22,
+    "units": 30,
+    "cell": [
+     "mumtaz",
+     25
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "MDD 25%: selected-epoch SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 12.494650293248252,
+    "b": 9.490896031145063,
+    "delta": 3.0037542621031905,
+    "ci_delta": [
+     -3.6457276282676134,
+     10.268580096166446
+    ],
+    "rb": 0.4444444444444444,
+    "n_zero": 2,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.3125,
+    "valid_units": 22,
+    "units": 30,
+    "cell": [
+     "mumtaz",
+     25
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "MDD 50%: settle epoch, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 41.1,
+    "b": 98.0,
+    "delta": -56.9,
+    "ci_delta": [
+     -72.9,
+     -40.397500000000036
+    ],
+    "rb": -1.0,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.001953125,
+    "valid_units": 30,
+    "units": 30,
+    "cell": [
+     "mumtaz",
+     50
+    ],
+    "p_holm": 0.02734375
+   },
+   {
+    "label": "MDD 50%: selected-epoch SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 23.207653974928917,
+    "b": 20.419471633359848,
+    "delta": 2.7881823415690694,
+    "ci_delta": [
+     -3.919477862293766,
+     9.388032322222422
+    ],
+    "rb": 0.2727272727272727,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.4921875,
+    "valid_units": 30,
+    "units": 30,
+    "cell": [
+     "mumtaz",
+     50
+    ],
+    "p_holm": 1.0
+   },
+   {
+    "label": "MDD 100%: settle epoch, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 47.3,
+    "b": 93.1,
+    "delta": -45.8,
+    "ci_delta": [
+     -64.5,
+     -26.7
+    ],
+    "rb": -1.0,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.001953125,
+    "valid_units": 10,
+    "units": 10,
+    "cell": [
+     "mumtaz",
+     100
+    ],
+    "p_holm": 0.02734375
+   },
+   {
+    "label": "MDD 100%: selected-epoch SD, EEGNet - BigCNN",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 20.969457073504856,
+    "b": 23.071544812426218,
+    "delta": -2.1020877389213672,
+    "ci_delta": [
+     -8.911741128906053,
+     4.146841153373949
+    ],
+    "rb": -0.09090909090909091,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.845703125,
+    "valid_units": 10,
+    "units": 10,
+    "cell": [
+     "mumtaz",
+     100
+    ],
+    "p_holm": 1.0
+   }
+  ],
+  "H4 channel grouping (supporting)": [
+   {
+    "label": "MDD 100%: ACTSNet identity - random grouping",
+    "missing": true,
+    "p_holm": 1.0
+   },
+   {
+    "label": "SEED-IV 100%: ACTSNet identity - random grouping",
+    "missing": true,
+    "p_holm": 1.0
+   }
+  ]
+ },
+ "verdicts": {
+  "H1 training variance (primary)": "inconclusive",
+  "H2 linear non-inferiority (primary)": "partial (non-inferior at 100 % MDD+TUAB: False; ratio >= 0.95 everywhere on MDD+TUAB: False)",
+  "H5 training dynamics (supporting)": "consistent with H5",
+  "H4 channel grouping (supporting)": null
+ },
+ "descriptive": {
+  "h1_h5": [
+   {
+    "label": "MDD 10% (excluded by design)",
+    "valid_units": 0,
+    "units": 30,
+    "init_sd_all_units": [
+     0.06396208563224001,
+     0.03703700387902282
+    ]
+   }
+  ],
+  "h2_two_sided": [
+   {
+    "label": "MDD 10%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.6864529914529915,
+    "b": 0.6866826923076922,
+    "delta": -0.00022970085470083723,
+    "ci_delta": [
+     -0.048956597222222176,
+     0.05273441951566946
+    ],
+    "rb": -0.05454545454545454,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.900390625
+   },
+   {
+    "label": "MDD 25%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7990277777777778,
+    "b": 0.8237606837606839,
+    "delta": -0.02473290598290595,
+    "ci_delta": [
+     -0.07952715455840458,
+     0.03009259259259265
+    ],
+    "rb": -0.34545454545454546,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.375
+   },
+   {
+    "label": "MDD 50%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.8168856837606837,
+    "b": 0.8936609686609687,
+    "delta": -0.07677528490028493,
+    "ci_delta": [
+     -0.15103187321937322,
+     0.003941550925925746
+    ],
+    "rb": -0.6727272727272727,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.064453125
+   },
+   {
+    "label": "MDD 100%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.8678846153846151,
+    "b": 0.9100694444444445,
+    "delta": -0.04218482905982908,
+    "ci_delta": [
+     -0.13572115384615388,
+     0.0435555555555553
+    ],
+    "rb": -0.45454545454545453,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.232421875
+   },
+   {
+    "label": "Cavanagh 10%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.5934161118794319,
+    "b": 0.529320336551979,
+    "delta": 0.06409577532745293,
+    "ci_delta": [
+     0.030733360794318317,
+     0.09788535265330038
+    ],
+    "rb": 0.8545454545454545,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.013671875
+   },
+   {
+    "label": "Cavanagh 25%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.5807784666474985,
+    "b": 0.5509915505640377,
+    "delta": 0.029786916083460808,
+    "ci_delta": [
+     -0.01420570492260025,
+     0.07119953102009471
+    ],
+    "rb": 0.4909090909090909,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.193359375
+   },
+   {
+    "label": "Cavanagh 50%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.6205396549318551,
+    "b": 0.5450848403852129,
+    "delta": 0.07545481454664243,
+    "ci_delta": [
+     0.043613678221187585,
+     0.10539316900282977
+    ],
+    "rb": 0.9272727272727272,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.005859375
+   },
+   {
+    "label": "Cavanagh 100%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.6210998025381923,
+    "b": 0.5821058517881702,
+    "delta": 0.038993950750022065,
+    "ci_delta": [
+     0.005006698036682697,
+     0.07846677938471998
+    ],
+    "rb": 0.7454545454545455,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.037109375
+   },
+   {
+    "label": "SEED-IV 10%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 15,
+    "a": 0.2774768518518519,
+    "b": 0.2595601851851852,
+    "delta": 0.01791666666666665,
+    "ci_delta": [
+     0.008332754629629601,
+     0.028055555555555545
+    ],
+    "rb": 0.8333333333333334,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.0025634765625
+   },
+   {
+    "label": "SEED-IV 25%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 15,
+    "a": 0.29574074074074075,
+    "b": 0.2880092592592593,
+    "delta": 0.00773148148148148,
+    "ci_delta": [
+     -0.0021527777777777626,
+     0.018263888888888878
+    ],
+    "rb": 0.375,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.2127685546875
+   },
+   {
+    "label": "SEED-IV 50%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 15,
+    "a": 0.30953703703703705,
+    "b": 0.2995833333333334,
+    "delta": 0.009953703703703706,
+    "ci_delta": [
+     -0.0037268518518518536,
+     0.025185763888888883
+    ],
+    "rb": 0.31666666666666665,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.30279541015625
+   },
+   {
+    "label": "SEED-IV 100%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 15,
+    "a": 0.31797839506172837,
+    "b": 0.3292052469135802,
+    "delta": -0.011226851851851846,
+    "ci_delta": [
+     -0.024113618827160475,
+     0.002470100308641965
+    ],
+    "rb": -0.45,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.131591796875
+   },
+   {
+    "label": "TUAB 10%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7306363346561924,
+    "b": 0.7178243154692625,
+    "delta": 0.012812019186929846,
+    "ci_delta": [
+     0.00171610816062399,
+     0.023509809656376526
+    ],
+    "rb": 0.6727272727272727,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.064453125
+   },
+   {
+    "label": "TUAB 25%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7392644944273238,
+    "b": 0.7416078550410317,
+    "delta": -0.002343360613707901,
+    "ci_delta": [
+     -0.012447928412433897,
+     0.007561440004760466
+    ],
+    "rb": -0.09090909090909091,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.845703125
+   },
+   {
+    "label": "TUAB 50%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7403548044662395,
+    "b": 0.7619624636131828,
+    "delta": -0.021607659146943313,
+    "ci_delta": [
+     -0.029423517839805246,
+     -0.014591804359550457
+    ],
+    "rb": -1.0,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.001953125
+   },
+   {
+    "label": "TUAB 100%: linear - EEGNet (two-sided)",
+    "missing": false,
+    "testable": true,
+    "n": 10,
+    "a": 0.7478963931153146,
+    "b": 0.7724123483368064,
+    "delta": -0.02451595522149177,
+    "ci_delta": [
+     -0.034445717231270184,
+     -0.015948494203536976
+    ],
+    "rb": -1.0,
+    "n_zero": 0,
+    "alternative": "two-sided",
+    "shift": 1.0,
+    "p": 0.001953125
+   }
+  ]
+ }
+}

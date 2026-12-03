@@ -162,6 +162,30 @@ ACTSNet-c runs on TUAB at 25% and 50% (`results/r2/diag_tuab_acfix_f025_s456_f6.
 The corrected AC branch is defined in `crossover.py` (`_ACEncoderFixed`), so the
 architecture file in `ACTSNetv1` is still unchanged.
 
+## Supplementary analyses under a modified training protocol (December 2026)
+
+The manuscript section of this name (Tables 12 and 13) reads `results/p3/` through the
+`p3_*` functions of `revision/r2_numbers.py`. These runs use the same corpora, preprocessing,
+folds, models and batch sizes, with two changes: the training-subject subset and the inner
+validation split are fixed per (draw, fold), and the checkpoint is selected among epochs
+11-100. Their values are not interchangeable with the other tables.
+
+| Path | Content |
+|---|---|
+| `results/p3/dyn` | EEGNet with the selected epoch logged, main checkpoint rule (the early-checkpoint counts) |
+| `results/p3/dyn_v2` | EEGNet and BigCNN on Mumtaz and Cavanagh under the modified protocol |
+| `results/p3/dyn_h6` | the threshold-failure runs (Mumtaz, 25% and 50%, new draws and seeds) |
+| `results/p3/linear_v2`, `linear_r2` | linear models on the log-variance of the 95 input rows, on the subjects of the modified-protocol runs (Mumtaz, Cavanagh) and of the round-2 EEGNet runs (SEED-IV, TUAB) |
+| `results/p3/stats_paper3.json` | family "H2": the noninferiority tests, linear vs EEGNet |
+| `results/p3/stats_h6.json` | the threshold-failure tests |
+| `supplementary/` | `train_logged.py` (trainer with the modified protocol and per-epoch log), `linear_ceiling.py`, `stats_paper3.py`, `stats_h6.py` |
+
+The per-fold files here carry no subject lists (TUAB identifiers may not be redistributed);
+`stats_paper3.py` checks subject pairing and therefore needs the original run records, so
+from this copy the reported values can be read and re-aggregated, not re-audited. The other
+families in `stats_paper3.json` (training variance, training dynamics) are not used in the
+manuscript.
+
 ## Corrections
 
 While preparing the revision we found and fixed a defect that invalidated part of the
