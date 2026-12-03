@@ -384,13 +384,13 @@ def sig_list():
     return "; ".join(f"{c['label']} ({_p(c['p_holm'])})" for c in FAM if c["p_holm"] < 0.05)
 
 
-# ── supplementary analyses under the modified protocol (EEGNet-anatomy project) ──
+# ── checkpoint-rule sensitivity runs (EEGNet-anatomy project) ──
 # Read from that project's result files; path override: P3_RESULTS.
 # Order: P3_RESULTS, the sibling project (the source), then the copy shipped in results/p3
 # (written by revision/sync_p3.py; this is what the appendix and the public repository hold).
 _P3SRC = os.path.join(os.path.dirname(ROOT), "EEGNet_anatomy", "results")
 P3 = os.environ.get("P3_RESULTS", _P3SRC if os.path.isdir(_P3SRC) else os.path.join(ROOT, "results", "p3"))
-P3DS = dict(mdd="MDD", cav="Cavanagh", seed="SEED-IV", tuab="TUAB")
+P3DS = dict(mdd="MDD", cav="Cavanagh")
 P3PCT = [10, 25, 50, 100]
 _p3 = {}
 
@@ -399,23 +399,6 @@ def _p3json(rel):
     if rel not in _p3:
         _p3[rel] = json.load(open(os.path.join(P3, rel)))
     return _p3[rel]
-
-
-def p3_h2(ds, pct):
-    """Pre-specified non-inferiority test, linear model vs EEGNet (a = linear, b = EEGNet)."""
-    hit = [c for c in _p3json("stats_paper3.json")["families"]["H2 linear non-inferiority (primary)"]
-           if c["label"].startswith(f"{P3DS[ds]} {pct}%:")]
-    assert len(hit) == 1 and not hit[0]["missing"], (ds, pct)
-    return hit[0]
-
-
-def p3_h2_cells(sig=True):
-    return [(d, q) for d in P3DS for q in P3PCT if (p3_h2(d, q)["p_holm"] < 0.05) == sig]
-
-
-def p3_h2_row(ds):
-    return [P3DS[ds]] + [f"{f(p3_h2(ds, q)['a'])} / {f(p3_h2(ds, q)['b'])}"
-                         + ("*" if p3_h2(ds, q)["p_holm"] < 0.05 else "") for q in P3PCT]
 
 
 def p3_runs(sub, ds, model, pct):
@@ -453,14 +436,6 @@ def p3_lock(pct, ds="mdd", model="eegnet"):
     rest = [x[BA] for x in r if x["best_epoch"] > 2]
     return dict(n=len(early), total=len(r), early=float(np.mean(early)) if early else None,
                 rest=float(np.mean(rest)))
-
-
-def p3_h6():
-    return _p3json("stats_h6.json")
-
-
-def p3_p(p):
-    return _p(p)
 
 
 # ── template filling ─────────────────────────────────────────────────────────

@@ -1,4 +1,4 @@
-"""Copy the result files behind "Supplementary Analyses Under a Modified Training Protocol"
+"""Copy the result files behind "Checkpoint Selection With Few Training Subjects"
 from the EEGNet-anatomy project into results/p3/, so the appendix and the public repository
 hold what r2_numbers.p3_* reads.
 
@@ -19,8 +19,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(os.environ.get("P3_RESULTS", ROOT.parent / "EEGNet_anatomy" / "results"))
 DST = ROOT / "results" / "p3"
-FILES = ["stats_paper3.json", "stats_h6.json"]
-DIRS = ["dyn", "dyn_v2", "dyn_h6", "linear_v2", "linear_r2"]
+FILES = []
+DIRS = ["dyn", "dyn_v2"]
 DROP = ("train_subjects", "val_subjects")
 
 if DST.exists():
