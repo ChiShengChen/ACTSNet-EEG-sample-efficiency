@@ -14,7 +14,8 @@
   ],
   "p": 0.02459716796875,
   "missing": false,
-  "p_holm": 0.46734619140625
+  "p_holm": 0.46734619140625,
+  "delta_displayed": 0.02
  },
  {
   "label": "TUAB 100%: ACTSNet vs EEGNet",
@@ -31,7 +32,8 @@
   ],
   "p": 0.76953125,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": 0.001
  },
  {
   "label": "MDD 100%: ACTSNet vs EEGNet",
@@ -48,7 +50,8 @@
   ],
   "p": 0.30078125,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": -0.035
  },
  {
   "label": "Cavanagh 100%: ACTSNet vs EEGNet",
@@ -65,7 +68,8 @@
   ],
   "p": 0.00390625,
   "missing": false,
-  "p_holm": 0.09765625
+  "p_holm": 0.09765625,
+  "delta_displayed": 0.062
  },
  {
   "label": "SEED-IV 10%: ACTSNet vs EEGNet",
@@ -82,7 +86,8 @@
   ],
   "p": 0.0001220703125,
   "missing": false,
-  "p_holm": 0.003662109375
+  "p_holm": 0.003662109375,
+  "delta_displayed": 0.024
  },
  {
   "label": "MDD 10%: ACTSNet vs EEGNet",
@@ -99,7 +104,8 @@
   ],
   "p": 0.00390625,
   "missing": false,
-  "p_holm": 0.09765625
+  "p_holm": 0.09765625,
+  "delta_displayed": 0.078
  },
  {
   "label": "SEED-IV 25%: ACTSNet vs EEGNet",
@@ -116,7 +122,8 @@
   ],
   "p": 6.103515625e-05,
   "missing": false,
-  "p_holm": 0.001953125
+  "p_holm": 0.001953125,
+  "delta_displayed": 0.027
  },
  {
   "label": "MDD 25%: ACTSNet vs EEGNet",
@@ -133,7 +140,8 @@
   ],
   "p": 0.232421875,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": -0.024
  },
  {
   "label": "SEED-IV 50%: ACTSNet vs EEGNet",
@@ -150,7 +158,8 @@
   ],
   "p": 0.00030517578125,
   "missing": false,
-  "p_holm": 0.00885009765625
+  "p_holm": 0.00885009765625,
+  "delta_displayed": 0.031
  },
  {
   "label": "MDD 50%: ACTSNet vs EEGNet",
@@ -167,7 +176,8 @@
   ],
   "p": 0.16015625,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": -0.031
  },
  {
   "label": "MDD 10%: ACTSNet vs BigCNN",
@@ -184,7 +194,8 @@
   ],
   "p": 0.001953125,
   "missing": false,
-  "p_holm": 0.05078125
+  "p_holm": 0.05078125,
+  "delta_displayed": 0.099
  },
  {
   "label": "SEED-IV 10%: ACTSNet vs BigCNN",
@@ -201,7 +212,8 @@
   ],
   "p": 0.0067138671875,
   "missing": false,
-  "p_holm": 0.1409912109375
+  "p_holm": 0.1409912109375,
+  "delta_displayed": 0.009
  },
  {
   "label": "Cavanagh 10%: ACTSNet vs BigCNN",
@@ -218,7 +230,8 @@
   ],
   "p": 0.845703125,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": -0.003
  },
  {
   "label": "MDD 25%: ACTSNet vs BigCNN",
@@ -235,7 +248,8 @@
   ],
   "p": 0.447265625,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": -0.017
  },
  {
   "label": "SEED-IV 25%: ACTSNet vs BigCNN",
@@ -252,7 +266,8 @@
   ],
   "p": 0.0916748046875,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": 0.011
  },
  {
   "label": "Cavanagh 25%: ACTSNet vs BigCNN",
@@ -269,7 +284,8 @@
   ],
   "p": 0.375,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": -0.014
  },
  {
   "label": "MDD 100%: ACTSNet vs ShallowConvNet",
@@ -286,7 +302,8 @@
   ],
   "p": 0.388671875,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": -0.01
  },
  {
   "label": "SEED-IV 100%: ACTSNet vs TapNet (adds LSTM branch)",
@@ -303,7 +320,8 @@
   ],
   "p": 0.00030517578125,
   "missing": false,
-  "p_holm": 0.00885009765625
+  "p_holm": 0.00885009765625,
+  "delta_displayed": 0.027
  },
  {
   "label": "SEED-IV 100%: prototypical vs softmax head",
@@ -320,7 +338,8 @@
   ],
   "p": 0.00408935546875,
   "missing": false,
-  "p_holm": 0.09765625
+  "p_holm": 0.09765625,
+  "delta_displayed": 0.023
  },
  {
   "label": "SEED-IV 100%: with vs without multi-scale branch",
@@ -337,7 +356,8 @@
   ],
   "p": 6.103515625e-05,
   "missing": false,
-  "p_holm": 0.001953125
+  "p_holm": 0.001953125,
+  "delta_displayed": 0.098
  },
  {
   "label": "SEED-IV 100%: default vs disjoint support/query",
@@ -354,7 +374,8 @@
   ],
   "p": 0.87890625,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": 0.0
  },
  {
   "label": "SEED-IV 25%: BigCNN proto vs softmax head",
@@ -371,7 +392,8 @@
   ],
   "p": 0.0006103515625,
   "missing": false,
-  "p_holm": 0.0164794921875
+  "p_holm": 0.0164794921875,
+  "delta_displayed": 0.013
  },
  {
   "label": "SEED-IV 50%: BigCNN proto vs softmax head",
@@ -388,7 +410,8 @@
   ],
   "p": 0.4295654296875,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": 0.004
  },
  {
   "label": "MDD 100%: BigCNN proto vs softmax head",
@@ -405,7 +428,8 @@
   ],
   "p": 0.005859375,
   "missing": false,
-  "p_holm": 0.12890625
+  "p_holm": 0.12890625,
+  "delta_displayed": -0.12
  },
  {
   "label": "SEED-IV 100%: ACTSNet-c vs ACTSNet",
@@ -422,7 +446,8 @@
   ],
   "p": 0.399658203125,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": 0.006
  },
  {
   "label": "SEED-IV 10%: ACTSNet-c vs ACTSNet",
@@ -439,7 +464,8 @@
   ],
   "p": 0.94512939453125,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": -0.001
  },
  {
   "label": "MDD 100%: ACTSNet-c vs ACTSNet",
@@ -456,7 +482,8 @@
   ],
   "p": 0.2890625,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": 0.006
  },
  {
   "label": "MDD 10%: ACTSNet-c vs ACTSNet",
@@ -473,7 +500,8 @@
   ],
   "p": 0.642578125,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": 0.003
  },
  {
   "label": "Cavanagh 100%: ACTSNet-c vs ACTSNet",
@@ -490,7 +518,8 @@
   ],
   "p": 0.013671875,
   "missing": false,
-  "p_holm": 0.2734375
+  "p_holm": 0.2734375,
+  "delta_displayed": -0.015
  },
  {
   "label": "Cavanagh 10%: ACTSNet-c vs ACTSNet",
@@ -507,7 +536,8 @@
   ],
   "p": 0.4921875,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": -0.007
  },
  {
   "label": "TUAB 100%: ACTSNet-c vs ACTSNet",
@@ -524,7 +554,8 @@
   ],
   "p": 0.16015625,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": 0.003
  },
  {
   "label": "TUAB 10%: ACTSNet-c vs ACTSNet",
@@ -541,6 +572,7 @@
   ],
   "p": 1.0,
   "missing": false,
-  "p_holm": 1.0
+  "p_holm": 1.0,
+  "delta_displayed": 0.0
  }
 ]

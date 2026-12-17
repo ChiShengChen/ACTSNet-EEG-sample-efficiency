@@ -1,0 +1,295 @@
+{
+ "source": "pipeline/build_mumtaz.py --ica (ocular components removed per recording)",
+ "recordings": [
+  {
+   "recording": "H S1 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "H S10 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S11 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S13 EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "H S14 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "H S15 EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "H S16 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "H S17 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "H S19 EC",
+   "removed": 3,
+   "components": 18
+  },
+  {
+   "recording": "H S2 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S20 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S21 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "H S22 EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "H S23 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S24 EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "H S25 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S26 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S27 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S28 EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "H S29 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S3 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S30 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S4 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "H S5 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "H S6 EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "H S7 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "H S8 EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "H S9 EC",
+   "removed": 3,
+   "components": 18
+  },
+  {
+   "recording": "MDD S1 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S10 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S11  EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S13 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S14 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S15 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S17 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S18 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S19 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S2  EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S20 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S21 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S22 EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "MDD S23 EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "MDD S24  EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S25 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S26 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S27 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S28 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S29 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S3 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S30 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S31 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S32 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S33 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S34 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S5 EC",
+   "removed": 1,
+   "components": 18
+  },
+  {
+   "recording": "MDD S6 EC",
+   "removed": 0,
+   "components": 18
+  },
+  {
+   "recording": "MDD S7  EC",
+   "removed": 2,
+   "components": 18
+  },
+  {
+   "recording": "MDD S9 EC",
+   "removed": 1,
+   "components": 18
+  }
+ ]
+}

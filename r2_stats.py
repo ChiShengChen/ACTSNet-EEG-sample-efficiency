@@ -171,11 +171,28 @@ def aulc(ds, model, key="balanced_accuracy"):
     return float(sum((xs[i + 1] - xs[i]) * (ys[i + 1] + ys[i]) / 2 for i in range(3)) / 0.9)
 
 
-DEC = 2   # decimals for balanced accuracy, AUROC and their differences, everywhere
+DEC = 3   # decimals for balanced accuracy, AUROC and their differences, everywhere
+#           (round 3, editor comment 4: three decimals, and every difference the manuscript
+#           reports is the difference of the two values as displayed -- see shown())
 
 
 def f(x):
     return f"{x:.{DEC}f}"
+
+
+def f2(x):
+    """Two decimals: proportions of small counts (sensitivity, specificity, recall)."""
+    return f"{x:.2f}"
+
+
+def shown(x):
+    """The value as the manuscript displays it (rounded to DEC decimals)."""
+    return float(f(x))
+
+
+def diff_shown(a, b):
+    """Difference of two means as displayed, so it can be recomputed from the tables."""
+    return round(shown(a) - shown(b), DEC)
 
 
 def fd(x):
@@ -253,7 +270,10 @@ if __name__ == "__main__":
         if c.get("missing"):
             print(f"{c['label']:<50}  (pending: {c['a_dir'] if load(c['a_dir']) is None else c['b_dir']})")
             continue
-        print(f"{c['label']:<50}{c['n']:>3} {c['a']:>6.3f} {c['b']:>6.3f} {c['delta']:>+7.3f} "
+        # Δ as reported: the difference of the two displayed means (the CI and the P values come
+        # from the unrounded fold-level differences); the unrounded mean difference stays in "delta".
+        c["delta_displayed"] = diff_shown(c["a"], c["b"])
+        print(f"{c['label']:<50}{c['n']:>3} {c['a']:>6.3f} {c['b']:>6.3f} {c['delta_displayed']:>+7.3f} "
               f"[{c['ci'][0]:+.3f}, {c['ci'][1]:+.3f}] {fmt_p(c['p']):>6} {fmt_p(c['p_holm']):>7}"
               + (f"  ({c['n_zero']} zero)" if c["n_zero"] else ""))
     done = sum(1 for c in C if not c.get("missing"))

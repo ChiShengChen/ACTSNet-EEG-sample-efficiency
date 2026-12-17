@@ -2,8 +2,8 @@
 
 One panel per corpus, fold-level mean ± SD across independent folds (seeds averaged
 within fold first). Series and colours are fixed across panels (identity, not rank):
-ACTSNet, EEGNet, BigCNN (size-matched), TapNet (AC branch -> LSTM). Chance level drawn
-as a recessive dashed line. Outputs paper/figures/curves_matched.{pdf,png,svg}.
+ACTSNet, ACTSNet-c, EEGNet, BigCNN (size-matched), TapNet (recurrent branch). Chance level drawn
+as a recessive dashed line. Outputs $FIGDIR/curves_matched.{pdf,png,svg} (default paper/figures).
 """
 import json
 import os
@@ -36,7 +36,7 @@ def fold_stats(path):
 
 
 # where each (corpus, model, fraction) lives: the same map the statistics use (r2_stats.loc).
-# Round 2: every point below 100% is a redrawn, stratified run in results/r2/.
+# Every point below 100% is a class-stratified run in results/r2/.
 import r2_stats as S
 
 KEY = {"ACTSNet": "v1", "ACTSNet-c (corrected AC)": "acfix", "EEGNet": "eegnet",
@@ -50,7 +50,7 @@ def loc(ds, model, tag):
 PANELS = [("seed_iv", "SEED-IV", "4-class emotion · 15 subjects", 0.25, (0.22, 0.40)),
           ("mumtaz", "Mumtaz MDD", "58 subjects", 0.50, (0.45, 1.00)),
           ("cavanagh", "Cavanagh", "BDI labels · 119 subjects", 0.50, (0.45, 0.70)),
-          ("tuab", "TUAB", "2329 subjects", 0.50, (0.50, 0.82))]
+          ("tuab", "TUAB", "2329 subjects", 0.50, (0.45, 0.82))]
 
 plt.rcParams.update({"font.family": ["Nimbus Sans", "FreeSans", "Helvetica", "Arial", "DejaVu Sans"],
                      "font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
@@ -60,7 +60,7 @@ missing = []
 for ax, (ds, title, sub, chance, ylim) in zip(axes, PANELS):
     ax.set_facecolor("white")
     ax.grid(True, axis="y", color=GRID, linewidth=0.6, zorder=0)
-    if ylim[0] <= chance <= ylim[1]:          # TUAB: chance (0.50) lies below the axis; said in caption
+    if ylim[0] < chance < ylim[1]:            # round 3: the chance line lies inside every panel
         ax.axhline(chance, color=MUTED, linewidth=0.8, linestyle=(0, (3, 3)), zorder=1)
         ax.text(0.98, chance, "chance", va="bottom", ha="right", fontsize=6.5, color=MUTED,
                 transform=ax.get_yaxis_transform())
@@ -91,9 +91,10 @@ handles, labels = axes[0].get_legend_handles_labels()
 fig.legend(handles, labels, loc="upper center", ncol=5, frameon=False, fontsize=7,
            bbox_to_anchor=(0.5, 1.02), handlelength=2.2, columnspacing=1.6)
 fig.tight_layout(rect=(0, 0.05, 1, 0.90), w_pad=1.2)
-os.makedirs("paper/figures", exist_ok=True)
+FIGDIR = os.environ.get("FIGDIR", "paper/figures")
+os.makedirs(FIGDIR, exist_ok=True)
 for ext in ("pdf", "png", "svg"):
-    fig.savefig(f"paper/figures/curves_matched.{ext}", dpi=300, bbox_inches="tight")
-print("wrote paper/figures/curves_matched.{pdf,png,svg}")
+    fig.savefig(f"{FIGDIR}/curves_matched.{ext}", dpi=300, bbox_inches="tight")
+print(f"wrote {FIGDIR}/curves_matched." + "{pdf,png,svg}")
 if missing:
     print("missing points (left blank):", missing)

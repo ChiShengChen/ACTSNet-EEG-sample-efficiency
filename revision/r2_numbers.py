@@ -33,6 +33,13 @@ def L(ds, model, tag="f100"):
 
 # ── single values ────────────────────────────────────────────────────────────
 def v(ds, model, tag="f100", key=BA):
+    """Mean over folds AS DISPLAYED (rounded to S.DEC). Every difference, range and gain in the
+    manuscript is computed from these, so it can be recomputed from the tables (round 3,
+    editor comment 4). vraw() is the unrounded mean."""
+    return S.shown(vraw(ds, model, tag, key))
+
+
+def vraw(ds, model, tag="f100", key=BA):
     return float(S.vec(L(ds, model, tag), key).mean())
 
 
@@ -65,8 +72,24 @@ def bsD(d, key=BA):
     return S.msd(d, key)
 
 
+def aulc_v(ds, model):
+    """Normalised AULC from the four displayed means (trapezoidal rule, divided by 0.9)."""
+    ys = [v(ds, model, t) for t in TAGS]
+    xs = [0.10, 0.25, 0.50, 1.00]
+    return sum((xs[i + 1] - xs[i]) * (ys[i + 1] + ys[i]) / 2 for i in range(3)) / 0.9
+
+
 def aulc(ds, model):
-    return S.f(S.aulc(DS[ds], model))
+    return S.f(aulc_v(ds, model))
+
+
+def f2(x):
+    return S.f2(x)
+
+
+def span2(vals):
+    lo, hi = min(vals), max(vals)
+    return f2(lo) if f2(lo) == f2(hi) else f"{f2(lo)}–{f2(hi)}"
 
 
 def f(x):
@@ -89,9 +112,15 @@ _cache = {}
 
 
 def cmpD(d1, d2, key=BA):
+    """Paired comparison. 'delta' is the difference of the two displayed means; the unrounded
+    mean difference is kept as 'delta_raw' (the CI and the P value belong to the fold-level
+    differences and are unaffected)."""
     k = (d1, d2, key)
     if k not in _cache:
-        _cache[k] = S.pair(d1, d2, key)
+        c = S.pair(d1, d2, key)
+        c["delta_raw"] = c["delta"]
+        c["delta"] = S.diff_shown(c["a"], c["b"])
+        _cache[k] = c
     return _cache[k]
 
 
@@ -154,6 +183,19 @@ def gain(ds, model):
 # ── the pre-specified family ─────────────────────────────────────────────────
 FAM, NFAM = S.family()
 assert not any(c.get("missing") for c in FAM), "family incomplete"
+for _c in FAM:                                   # as in cmpD: Δ of the displayed means
+    _c["delta_raw"] = _c["delta"]
+    _c["delta"] = S.diff_shown(_c["a"], _c["b"])
+    assert abs(_c["delta"] - _c["delta_raw"]) < 1.01 * 10 ** -S.DEC
+    # When the comparison entered the family (Reviewer V, round 3, comment 3). The initial
+    # submission analysed 21 comparisons (its section "Statistical robustness"); 19 of them
+    # remain here (the two of ShallowConvNet at batch size 256 were removed in round 2).
+    # stage 1: added in the first revision (stats_matched_family.txt, m=26);
+    # stage 2: added in the second revision (ACTSNet-c).
+    _c["stage"] = (2 if "ACTSNet-c" in _c["label"] else
+                   1 if any(k in _c["label"] for k in ("BigCNN proto vs softmax", "multi-scale branch",
+                                                       "disjoint support/query")) else 0)
+    _c["post"] = _c["stage"] > 0
 _FAMIDX = {(c["a_dir"], c["b_dir"]): c for c in FAM}
 
 
@@ -173,11 +215,18 @@ def n_significant():
     return sum(1 for c in FAM if c["p_holm"] < 0.05)
 
 
+def nstage(k):
+    return sum(c["stage"] == k for c in FAM)
+
+
+assert (nstage(0), nstage(1), nstage(2)) == (19, 5, 8), [nstage(k) for k in range(3)]
+
+
 def family_rows():
     rows = []
     for c in FAM:
         z = f" ({c['n_zero']} zero)" if c["n_zero"] else ""
-        rows.append([c["label"], f"{c['n']}{z}", f(c["a"]), f(c["b"]),
+        rows.append([c["label"] + ("", "ᵃ", "ᵇ")[c["stage"]], f"{c['n']}{z}", f(c["a"]), f(c["b"]),
                      f"{fd(c['delta'])} ({fd(c['ci'][0]).lstrip('+')} to {fd(c['ci'][1]).lstrip('+')})",
                      _p(c["p"], eq=False), _p(c["p_holm"], eq=False)])
     return rows
@@ -236,10 +285,10 @@ def subject(d):
         pred = (p >= t).astype(int)
         tp = int(((pred == 1) & (y == 1)).sum()); tn = int(((pred == 0) & (y == 0)).sum())
         npos, nneg = int(y.sum()), int((1 - y).sum())
-        return dict(sens=f"{f(tp / npos)} ({tp}/{npos})", spec=f"{f(tn / nneg)} ({tn}/{nneg})",
-                    acc=f"{f((tp + tn) / len(y))} ({tp + tn}/{len(y)})")
+        return dict(sens=f"{f2(tp / npos)} ({tp}/{npos})", spec=f"{f2(tn / nneg)} ({tn}/{nneg})",
+                    acc=f"{f2((tp + tn) / len(y))} ({tp + tn}/{len(y)})")
     _subj[d] = dict(n=len(y), npos=int(y.sum()), auroc=f(roc_auc_score(y, p)),
-                    ci=f"{f(lo)}–{f(hi)}", hi=f(hi), half=at(0.5), youden=at(ty), thr=f(ty))
+                    ci=f"{f(lo)}–{f(hi)}", hi=f(hi), half=at(0.5), youden=at(ty), thr=f2(ty))
     return _subj[d]
 
 
@@ -269,7 +318,7 @@ _OC = json.load(open(os.path.join(ROOT, "results", "ocular_control.json")))["fea
 def oc(feat, what="auroc"):
     x = _OC[feat]
     if what == "auroc":
-        return f"{x['auroc_direction_free']:.2f}"
+        return f(x['auroc_direction_free'])
     if what == "p":
         return _p(x["mannwhitney_p"])
     return f"{x[what]:.1f}"
@@ -293,14 +342,16 @@ def cost_ratio(ds, m1, m2, field):
 
 def ica_counts():
     """(recordings, recordings with >=1 component removed, mean removed per recording)."""
-    n = [int(m.group(1)) for m in re.finditer(
-        r"removed (\d+) of", open(os.path.join(ROOT, "results", "r2", "build_mumtaz_ica.log")).read())]
+    # results/r2/mumtaz_ica_components.json: one entry per recording, taken from the output of
+    # pipeline/build_mumtaz.py --ica
+    rec = json.load(open(os.path.join(ROOT, "results", "r2", "mumtaz_ica_components.json")))["recordings"]
+    n = [r["removed"] for r in rec]
     return len(n), sum(1 for k in n if k > 0), f"{np.mean(n):.1f}"
 
 
 def retained(part, full):
     """Reduced-montage accuracy as a percentage of the full-montage accuracy."""
-    return f"{100 * S.vec(part).mean() / S.vec(full).mean():.1f}%"
+    return f"{100 * S.shown(S.vec(part).mean()) / S.shown(S.vec(full).mean()):.1f}%"
 
 
 DG = "diag_tuab_acfix_f025_s456_f6.json"     # one inverted ACTSNet-c run on TUAB, re-run
@@ -311,7 +362,7 @@ def diag(name):
 
 
 # ── summaries over several models or points ──────────────────────────────────
-REF = ["v1", "eegnet", "bigcnn", "tapnet"]                 # the four models of Figure 3
+REF = ["v1", "acfix", "eegnet", "bigcnn", "tapnet"]        # the five models of Figure 3 and Tables 3-6
 ALL = ["v1", "acfix", "eegnet", "bigcnn", "tapnet", "transformer"]
 
 
@@ -413,12 +464,13 @@ def p3_runs(sub, ds, model, pct):
 def p3_v2(ds, model, pct, key=BA):
     """Mean over folds (runs averaged within fold) under the modified protocol."""
     r = p3_runs("dyn_v2", ds, model, pct)
-    return float(np.mean([np.mean([x[key] for x in r if x["fold"] == k]) for k in sorted({x["fold"] for x in r})]))
+    return S.shown(float(np.mean([np.mean([x[key] for x in r if x["fold"] == k])
+                                  for k in sorted({x["fold"] for x in r})])))
 
 
 def p3_shift(ds, model, pct):
     """Modified protocol minus the main analysis (unpaired; different subject draws)."""
-    return p3_v2(ds, model, pct) - v(ds, model, f"f{pct:03d}")
+    return round(p3_v2(ds, model, pct) - v(ds, model, f"f{pct:03d}"), S.DEC)
 
 
 def p3_shifts():
@@ -436,6 +488,43 @@ def p3_lock(pct, ds="mdd", model="eegnet"):
     rest = [x[BA] for x in r if x["best_epoch"] > 2]
     return dict(n=len(early), total=len(r), early=float(np.mean(early)) if early else None,
                 rest=float(np.mean(rest)))
+
+
+# ── protocol counts stated in the Methods (round 3, Reviewer V 2) ───────────────────────────
+def nval(n_subjects, frac=0.2):
+    """Validation subjects taken from a subset of n subjects: GroupShuffleSplit(test_size=0.2)
+    holds out ceil(0.2 n) groups."""
+    import math
+    return math.ceil(frac * n_subjects - 1e-9)
+
+
+def nval_windows(n_windows, frac=0.2):
+    """One training subject: run_loso.inner_split falls back to a window-level split."""
+    return max(1, int(n_windows * frac))
+
+
+def check_validation_counts():
+    """The run logs print the inner-training subject count of every run ('[gate] ... / k
+    subjects'); check it against the counts the Methods state. Skipped where the logs are not
+    shipped (appendix, public repository)."""
+    want = {"mumtaz_v1_f010": {5 - nval(5)}, "cavanagh_v1_f010": {11 - nval(11)},
+            "tuab_v1_f010": {210 - nval(210)}, "seed_iv_v1_f010": {1},
+            "mumtaz_eegnet_f010": {5 - nval(5)}}
+    for d, exp in want.items():
+        log = os.path.join(ROOT, "results", "r2", d, "run.log")
+        if not os.path.exists(log):
+            continue
+        got = {int(m.group(1)) for m in re.finditer(r"\[gate\].*?/ (\d+) subjects", open(log).read())}
+        assert got == exp, (d, got, exp)
+    log = os.path.join(ROOT, "results", "r2", "seed_iv_v1_f010", "run.log")
+    if os.path.exists(log):
+        w = {int(m.group(1)) for m in re.finditer(r"inner_train=(\d+) windows", open(log).read())}
+        assert w == {576 - nval_windows(576)}, w
+
+
+# ── the release of the analysis repository this build corresponds to (round 3, editor 1) ──
+_rel = os.path.join(HERE, "release.json")
+REL = json.load(open(_rel)) if os.path.exists(_rel) else {"tag": "[[release tag]]", "commit": "[[commit]]"}
 
 
 # ── template filling ─────────────────────────────────────────────────────────

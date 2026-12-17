@@ -20,7 +20,9 @@ manuscript**, together with the per-fold results those numbers were computed fro
 | `run_loso_baseline.py` | Same protocol, same folds, same seeds, for the softmax baselines |
 | `baselines.py` | EEGNet, ShallowConvNet, BigCNN (capacity-matched control), EEGTransformer |
 | `crossover.py` | Encoder × head factorial: BigCNN trunk + prototypical head, and the multi-scale-branch ablation |
-| `stats_paper1.py` | Paired Wilcoxon + rank-biserial + bootstrap CI, Holm–Bonferroni over the comparison family |
+| `r2_stats.py` | The statistics of the revised manuscript: exact paired Wilcoxon tests on fold-level values, Holm–Bonferroni over the comparison family (Table 12), bootstrap CIs |
+| `revision/r2_numbers.py` | One function per reported value; the manuscript's text and tables are filled from it |
+| `stats_paper1.py` | First-revision statistics (rank-biserial, 26-comparison family), kept for the record |
 | `analyze_h1.py` | Learning curves and AULC |
 | `revision_tables.py` | AUROC, robustness and diagnostic tables recomputed from stored per-fold results |
 | `bench_compute.py` | Training time, single-window inference latency, memory; encoder cost separated from support-set overhead |
@@ -32,8 +34,8 @@ manuscript**, together with the per-fold results those numbers were computed fro
 The analyses that only re-read the stored per-fold results need nothing but Python:
 
 ```bash
-python r2_stats.py                   # second revision: the 32-comparison family (exact Wilcoxon, Holm, bootstrap CIs)
-python stats_paper1.py               # all significance tests, Holm-corrected
+python r2_stats.py                   # Table 12: the 32-comparison family (exact Wilcoxon, Holm, bootstrap CIs)
+python stats_paper1.py               # first revision: the 26-comparison family of that round
 python stats_paper1.py --unit seedfold   # the originally submitted (inflated-n) analysis
 python analyze_h1.py mumtaz          # learning curve + AULC, with the arithmetic shown
 python revision_tables.py            # AUROC / robustness / diagnostic tables
@@ -57,19 +59,32 @@ exact arguments used for the paper are in the `scripts/run_*.sh` files. Corpus r
 the interpreter are read from the environment (`SEEDIV_ROOT`, `TUAB_ROOT`, `MUMTAZ_ROOT`,
 `CAV_ROOT`, `ACTSNET_V1`, `PY`), so no local path is baked into the code.
 
-## Which script produced which table
+## Which files produce which table
 
-| Manuscript item | Command | Results |
+Table and figure numbers are those of the revised manuscript (third revision, December 2026;
+release `jmir-r3`). Every value is computed from `results/**/per_fold.json`; the map from
+(corpus, model, training fraction) to a directory is `r2_stats.loc`.
+
+| Manuscript item | Result folders | Regenerate |
 |---|---|---|
-| Table 2, main benchmark | `run_loso.py` / `run_loso_baseline.py` at `--train_frac 1.0` | `results/<ds>{,_<model>}/` |
-| Tables 3–6, Fig. 3–4, learning curves | `scripts/run_h1_*.sh`, `scripts/run_capacity.sh`, `scripts/run_cavanagh.sh` | `results/h1/` |
-| Table 6, capacity-matched control | `scripts/run_capacity.sh` (`--model bigcnn`) | `results/h1/*_bigcnn_*` |
-| Table 7, ablations | `run_loso.py --branch lstm` / `--head softmax` | `results/ablation/` |
-| Frontal-7 montage | `scripts/run_h4_frontal7.sh` | `results/h4/` |
-| Table 8, test-time robustness | `scripts/run_h5.sh` → `run_h5.py` | `results/h5/` |
-| Confusion matrix | `build_confmat.py` with `--dump_preds` | `results/*_preds/` |
-| All significance tests | `stats_paper1.py` | stdout |
-| AULC | `analyze_h1.py <dataset>` | stdout |
+| Table 2, all training subjects | the folders in `r2_stats._FULL` (`results/seed_iv`, `results/tuab`, `results/cavanagh_v1`, `results/h1_recheck/mumtaz_*_f100`, `results/planB/*_f100`, `results/*_shallowconv`), `results/r2/*_acfix_f100` | `revision/r2_numbers.py`: `b`, `a`, `dl`, `pv` |
+| Tables 3–6 and Figure 3, learning curves | `results/r2/<corpus>_<model>_f010\|f025\|f050`, and the full-data folders above | `FIGDIR=figures python plot_curves_matched.py`; `r2_numbers.aulc` |
+| Table 7, encoder × head | `results/r2/*_bigcnnproto_f*`, `results/r2/mumtaz_ac_softmax_f*`, `results/planC/*_bigcnnproto_f100`, `results/planC/mumtaz_ac_softmax_f100`, `results/ablation/seed_iv_ac_softmax`, `results/r2/*_bigcnnproto_episodic` | `r2_numbers.cmp` |
+| Table 8, component ablations | `results/planC/*_no_multiscale`, `results/planC/*_episodic`, `results/r2/*_acfix_f100`, `results/r2/*_acfix_nonorm_f100`, the TapNet and softmax-head folders above | `r2_numbers.cmp` |
+| Subject-level MDD analysis | `results/r2/mumtaz_v1_preds_bs32` | `r2_numbers.subject` |
+| Seven-channel frontal montage | `results/h4/`, `results/planB/*_frontal7_*` | `r2_numbers.retained` |
+| Ocular features | `results/ocular_control.json` | `ocular_control.py` |
+| Table 9, ICA sensitivity analysis | `results/r2/mumtaz_ica_*` | `r2_numbers.cmpD` |
+| Table 10, test-time robustness | `results/r2/h5_*` | `r2_numbers.h5_row` |
+| Hyperparameter sensitivity | `results/sweep/` | `r2_numbers.bD` |
+| Table 11, computational cost | `results/planC/compute_cost_*.json` | `bench_compute.py` |
+| Table 12, the comparison family | all of the above | `python r2_stats.py` (prints the 32 rows; writes `results/r2/family.json`) |
+| Table 13, checkpoint rule | `results/p3/` | `r2_numbers.p3_v2_row`, `p3_lock` |
+| Figure 1 | — | `python3 figures/src/make_arch.py` (needs `cairosvg`) |
+| Figure 2 | `results/seed_iv_v1_preds` | `build_confmat.py` |
+
+The first-revision tables can still be regenerated with `stats_paper1.py`, `analyze_h1.py`
+and `revision_tables.py`; their numbering is that of the first revision.
 
 ## Protocol guarantees
 
@@ -137,7 +152,8 @@ unchanged so that the published model can be reproduced exactly.
 
 ## Second revision runs (November 2026)
 
-The learning curves were re-run with a redrawn training-subject subsample, and three
+The learning curves were re-run with training-subject subsets drawn independently in every
+fold and stratified by class, and three
 analyses were added. Everything is in `results/r2/`; full-data runs whose protocol did not
 change stay where they were (the map from corpus, model and fraction to a directory is
 `r2_stats.loc`).
@@ -150,7 +166,7 @@ change stay where they were (the map from corpus, model and fraction to a direct
 | `results/r2/mumtaz_ica_*` | Mumtaz after ICA removal of ocular components (`pipeline/build_mumtaz.py --ica`) |
 | `results/r2/mumtaz_v1_preds_bs32` | batch-32 predictions used for the subject-level analysis |
 | `results/r2/h5_*` | test-time robustness, three seeds |
-| `results/r2/family.json` | the prespecified family of 32 comparisons, written by `r2_stats.py` |
+| `results/r2/family.json` | the family of 32 comparisons, written by `r2_stats.py` |
 
 `r2_stats.py` computes every test in the manuscript: two-sided exact paired Wilcoxon tests on
 fold-level values (seeds averaged within fold), Holm–Bonferroni over the family, and
@@ -164,7 +180,7 @@ architecture file in `ACTSNetv1` is still unchanged.
 
 ## Checkpoint-rule sensitivity analysis (December 2026)
 
-The manuscript section "Checkpoint Selection With Few Training Subjects" (Table 12) reads
+The manuscript section "Checkpoint Selection With Few Training Subjects" (Table 13) reads
 `results/p3/` through the `p3_*` functions of `revision/r2_numbers.py`. EEGNet and BigCNN were
 retrained on Mumtaz and Cavanagh with two changes: the checkpoint is selected among epochs
 11-100, and the training-subject subset and the inner validation split are fixed per
@@ -177,6 +193,38 @@ retrained on Mumtaz and Cavanagh with two changes: the checkpoint is selected am
 | `supplementary/train_logged.py` | the trainer with the modified protocol and a per-epoch log |
 
 The per-fold files here carry no subject lists.
+
+## Third revision (December 2026, release `jmir-r3`)
+
+No run was added or repeated. What changed is how the values are reported and described.
+
+- **Three decimals, and differences from the displayed values.** `r2_stats.DEC = 3`. Balanced
+  accuracy, AUROC and AULC are reported to three decimals, and every difference between two
+  means is the difference between the two values as displayed (`r2_stats.diff_shown`), so that
+  it can be recomputed from the tables. Confidence intervals and P values are computed from
+  the unrounded fold-level differences. `family.json` keeps the unrounded mean difference in
+  `delta` and the reported one in `delta_displayed`.
+- **History of the comparison family.** Of the 32 comparisons, 19 were among the 21 of the
+  initial submission (the other 2, ShallowConvNet at batch size 256, were removed), 5 were
+  added in the first revision and the 8 comparisons of ACTSNet-c with ACTSNet in the second.
+  `revision/r2_numbers.py` records this as `stage` 0, 1 or 2 for each comparison.
+- **Validation and checkpoint selection, as implemented.** The training fraction is drawn
+  first (`run_loso.subsample_train_subjects`, class-stratified); the inner validation split
+  then takes 20% of the retained subjects, rounded up, without stratification
+  (`inner_split`, `GroupShuffleSplit`). With one training subject (SEED-IV at 10%) the split
+  falls back to 20% of that subject's windows. The retained checkpoint is the earliest epoch
+  with the highest validation balanced accuracy. Validation ran after every epoch in
+  `run_loso_baseline.py` and after every fifth epoch in `run_loso.py` (`--eval_every 5` in
+  `scripts/`), because each validation pass of a prototypical model re-encodes the support
+  set. Four early sets of SEED-IV runs with `run_loso.py` used the default of every epoch:
+  `results/seed_iv` (full-data ACTSNet), `results/ablation/seed_iv_*`, `results/sweep/` and
+  `results/h4/seed_iv_frontal7` (`scripts/run_h1_seediv.sh`, `run_h2h3_ablation.sh`,
+  `run_extras.sh`, `run_h4_frontal7.sh`). `run_h5.py` validates both models every fifth
+  epoch. `r2_numbers.nval` and `nval_windows` give the validation counts stated in the
+  manuscript.
+- **Figures.** `figures/` holds Figures 1–3 as submitted. Figure 1 is drawn by
+  `figures/src/make_arch.py`; Figure 3 by `plot_curves_matched.py` (the TUAB panel now starts
+  at 0.45, so that the chance line lies inside it).
 
 ## Corrections
 
