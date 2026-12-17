@@ -49,7 +49,7 @@ def loc(ds, model, tag):
 
 PANELS = [("seed_iv", "SEED-IV", "4-class emotion · 15 subjects", 0.25, (0.22, 0.40)),
           ("mumtaz", "Mumtaz MDD", "58 subjects", 0.50, (0.45, 1.00)),
-          ("cavanagh", "Cavanagh", "BDI labels · 119 subjects", 0.50, (0.45, 0.70)),
+          ("cavanagh", "Cavanagh", "BDI labels · 119 subjects", 0.50, (0.42, 0.70)),
           ("tuab", "TUAB", "2329 subjects", 0.50, (0.45, 0.82))]
 
 plt.rcParams.update({"font.family": ["Nimbus Sans", "FreeSans", "Helvetica", "Arial", "DejaVu Sans"],

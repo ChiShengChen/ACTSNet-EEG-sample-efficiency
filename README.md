@@ -188,7 +188,7 @@ retrained on Mumtaz and Cavanagh with two changes: the checkpoint is selected am
 
 | Path | Content |
 |---|---|
-| `results/p3/dyn` | EEGNet with the selected epoch logged, main checkpoint rule (the early-checkpoint counts) |
+| `results/p3/dyn` | EEGNet with the selected epoch logged, main checkpoint rule (the early-checkpoint counts). A separate set of runs: three subset draws and three seeds per fold, drawn with the sampler of the first revision, which did not stratify by class |
 | `results/p3/dyn_v2` | EEGNet and BigCNN on Mumtaz and Cavanagh under the modified protocol |
 | `supplementary/train_logged.py` | the trainer with the modified protocol and a per-epoch log |
 
@@ -224,7 +224,12 @@ No run was added or repeated. What changed is how the values are reported and de
   manuscript.
 - **Figures.** `figures/` holds Figures 1–3 as submitted. Figure 1 is drawn by
   `figures/src/make_arch.py`; Figure 3 by `plot_curves_matched.py` (the TUAB panel now starts
-  at 0.45, so that the chance line lies inside it).
+  at 0.45, so that the chance line lies inside it, and the Cavanagh panel at 0.42, so that
+  every ±1 SD bar is shown in full).
+- **Model sets in summary statements.** Ranges "across models" in the Abstract and in the
+  learning-curve Results cover the five models of Tables 3–6 and Figure 3 (`REF` in
+  `revision/r2_numbers.py`). The learning-curve runs of the transformer are in `results/r2`
+  but are not tabulated in the manuscript; its full-data values are in Table 2.
 
 ## Corrections
 

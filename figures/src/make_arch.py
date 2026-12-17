@@ -169,7 +169,7 @@ arrow(IX + IW, IY + IH - 30, 262, 585, sw=1.8)
 # ═══════════════════════════════════════════════════════ A · branch 1
 LX0, LX1 = 250, 1150
 box(LX0, 100, LX1 - LX0, 200, C["b1f"], "none", r=12)
-text(LX0 + 16, 124, "Branch 1 · multi-scale encoder", size=14, weight="600", fill=C["b1"], anchor="start")
+text(LX0 + 16, 124, "Branch 1 · multi-scale", size=14, weight="600", fill=C["b1"], anchor="start")
 text(LX0 + 16, 142, "inherited unchanged from TapNet", size=11, fill=C["muted"], anchor="start")
 
 gx, gy = 262, 163
@@ -195,7 +195,7 @@ mtext(mx + 69, my + 46, [("m", {"b": 1}), (" ∈ ", {}), ("ℝ", {"g": 1}), ("38
 
 # ═══════════════════════════════════════════════════════ A · branch 2
 box(LX0, 470, LX1 - LX0, 236, C["b2f"], "none", r=12)
-text(LX0 + 16, 494, "Branch 2 · Attentional Convolution (AC) encoder", size=14, weight="600",
+text(LX0 + 16, 494, "Branch 2 · Attentional Convolution (AC)", size=14, weight="600",
      fill=C["b2"], anchor="start")
 text(LX0 + 16, 512, "replaces TapNet's LSTM branch · contributes nothing to f(X) (see note)", size=11, fill=C["muted"], anchor="start")
 
@@ -223,10 +223,10 @@ box(fx, ly - 40, 116, 80, "white", C["b2"], r=8, sw=1.4)
 lines(fx + 58, ly - 18, ["FC 128 → 128 · σ", "InstanceNorm", "global avg-pool"], size=11.5,
       weight="600", lh=16)
 emit('</g>')
-mtext(fx + 58, ly + 62, [("a", {"b": 1}), (" ≡ 0", {"g": 1}), (" at inference", {})], size=13, fill=C["b2"])
+mtext(fx + 58, ly + 62, [("a", {"b": 1}), (" ≈ 0", {"g": 1}), (" at inference", {})], size=13, fill=C["b2"])
 # 修訂時發現:InstanceNorm(無 affine)沿時間零均值化後再沿時間取平均 → a 在推論時恆為 0
 box(fx - 142, ly + 72, 400, 46, "#FFF4F2", C["b2"], r=6, sw=1.2, dash="4,3")
-mtext(fx + 58, ly + 89, [("branch shown as designed; as implemented it is inert:", {})], size=10.5, fill=C["b2"])
+mtext(fx + 58, ly + 89, [("branch shown as released; its pooled output is zero:", {})], size=10.5, fill=C["b2"])
 text(fx + 58, ly + 107, "InstanceNorm (no affine) → mean over the same time axis = 0 — see Methods", size=9.5, fill=C["b2"])
 
 # ═══════════════════════════════════════════════════════ A · fusion
@@ -357,7 +357,7 @@ for k, (t, st, col) in enumerate(extras):
     text(EX0 + 12, y + 16, t, size=12.5, weight="700", fill=col, anchor="start")
     text(EX0 + 12, y + 30, st, size=10, fill=C["muted"], anchor="start")
 text(EX0 + 560, GY + HDR + 4 * 42 + 8,
-     "every variant: same folds, seeds, support-set construction, training loop, selection rule, batch size",
+     "every variant: same folds, seeds, optimiser, epochs, batch size, checkpoint criterion",
      size=10.5, fill=C["faint"], anchor="end")
 
 emit('</svg>')
